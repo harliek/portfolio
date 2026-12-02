@@ -326,3 +326,7 @@ Every Shift asset is labeled “Agency work” and is not synthetic. All are ori
 | `inspiration/` | 4 files: `3D timeline.webp` 30,316 B; `style.web.webp` 46,398 B; `carousel.png` 796,226 B; `carousel vid.mov` 27,435,266 B | Design references only |
 | `design:portfolio rules/*.pdf` | 4 research PDFs (932,744 – 17,729,048 B) | Design research only. `DESIGN_RULES.md` is a build input, not content. |
 | Other old-portfolio artwork and titles | e.g. `oldman2.JPG`, `eye.jpg`, series titles | Only three drawings are used, with descriptive captions |
+
+## Extended Cognition (2026-12-02)
+
+`public/media/video/ec-recording-1440.mp4`, `ec-recording-1920.mp4`, `ec-tile-960.mp4`, `public/media/img/ec-*-poster-*`, `obj-extended-cognition-*`: recorded from the local prototype with synthetic data (`node scripts/prepare-media.mjs ec`; sources in the git-ignored `Extended Cognition/`). The recording's guide answer is a real captured answer replayed with a shorter wait (2.6s; the live run took 13.7s). Captions and a "Synthetic demonstration data" label are burned in.

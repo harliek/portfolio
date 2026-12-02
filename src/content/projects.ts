@@ -23,6 +23,7 @@ export type ProjectId =
   | 'jumpstart-finance'
   | 'client-work'
   | 'pdr-control'
+  | 'extended-cognition'
 
 /**
  * An image a case study shows first beside its heading, with the `sizes` its
@@ -279,10 +280,36 @@ export const PROJECTS: Project[] = [
     cover: 'obj-pdr-control',
     // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
     hero: [],
-    next: 'client-work',
+    next: 'extended-cognition',
     seo: {
       title: 'PDR Control',
       description: 'PDR Control: an interactive prototype of technician-guided paintless dent repair, with surface measurement, rule-based planning, a simulated connected instrument and verification by a second scan.',
+    },
+  },
+  {
+    // Added 2026-12-02 (branch case/extended-cognition; unpublished). After PDR Control in the Previous and Next loop.
+    id: 'extended-cognition',
+    slug: 'extended-cognition',
+    order: 8,
+    name: 'Extended Cognition',
+    displayName: 'Extended Cognition',
+    displaySubtitle: 'A neuro-inspired memory and reasoning prototype',
+    label: 'Cognitive architecture research prototype',
+    summary: 'An ongoing independent research prototype exploring how AI could augment human cognition, using synthetic data.',
+    year: '2026',
+    dateRange: '2026, ongoing',
+    role: 'Independent project',
+    org: 'Independent',
+    status: 'Research prototype',
+    description: 'Connected, evidence-linked memory that can be explored and questioned.',
+    meta: { company: 'Independent research', role: 'Concept, research, interaction design and prototype development', dates: '2026, ongoing', status: 'Evolving prototype using synthetic data' },
+    cover: 'obj-extended-cognition',
+    // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
+    hero: [],
+    next: 'client-work',
+    seo: {
+      title: 'Extended Cognition',
+      description: 'An ongoing research prototype inspired by cognitive science: evidence-linked memory across functions of mind, explored visually and by conversation, with synthetic demonstration data.',
     },
   },
 ]

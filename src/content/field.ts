@@ -104,6 +104,15 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'The PDR Control prototype opening on a Rivian R1S, the vehicle turning before the damaged door is chosen',
   },
   {
+    // Added 2026-12-02, beside PDR Control (Harlie's request: next to the Rivian project). The prototype's opening
+    // view with synthetic data, the thread's steps lighting in turn.
+    id: 'extended-cognition',
+    title: 'Extended Cognition',
+    line: 'A research prototype for connected, evidence-linked memory',
+    media: { kind: 'video', src: '/media/video/ec-tile-960.mp4', poster: '/media/img/ec-tile-poster-960.webp', position: '50% 50%' },
+    alt: 'The Extended Cognition prototype: a luminous point-cloud brain with one thread drawn through it',
+  },
+  {
     id: 'merchandising-platform',
     title: 'Merchandising Platform',
     line: 'Connecting product, supplier, sales, and promotion data',

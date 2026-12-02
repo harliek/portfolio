@@ -1,0 +1,166 @@
+/* Extended Cognition's two figures, held over the recording. Sizes follow the picture's own width (cqw). */
+.page-extended-cognition {
+  --ec-ground: oklch(0.14 0.035 262);
+  --ec-edge: oklch(0.62 0.1 235 / 0.55);
+  --ec-node: oklch(0.22 0.055 258);
+  --ec-record: oklch(0.82 0.11 225);
+  --ec-reading: oklch(0.78 0.09 300);
+  --ec-quiet: oklch(0.76 0.03 255);
+}
+
+.ec-fig {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 3cqw 4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ec-ground);
+  color: var(--color-text);
+  font-size: clamp(8px, 1.9cqw, 17px);
+  line-height: 1.3;
+}
+
+.ec-fig p,
+.ec-fig ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ec-arch__flow {
+  display: grid;
+  gap: 3cqw;
+  justify-items: center;
+  text-align: center;
+}
+
+.ec-fig .ec-node {
+  padding: 0.5em 1em;
+  border: 1px solid var(--ec-edge);
+  border-radius: 0.7em;
+  background: var(--ec-node);
+}
+
+/* The line down from each stage to the next. */
+.ec-arch__flow > * {
+  position: relative;
+}
+
+.ec-arch__flow > * + *::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 3cqw;
+  border-left: 1px solid var(--ec-edge);
+}
+
+.ec-node--quiet {
+  color: var(--ec-quiet);
+  border-style: dotted;
+}
+
+.ec-arch__functions,
+.ec-arch__ways {
+  display: grid;
+  gap: 1cqw;
+  width: 100%;
+}
+
+.ec-fig .ec-arch__functions {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.ec-fig .ec-arch__functions .ec-node {
+  padding-inline: 0.2em;
+}
+
+.ec-arch__functions small {
+  display: block;
+  color: var(--ec-quiet);
+  font-size: 0.75em;
+}
+
+.ec-node--record {
+  width: 100%;
+  border-color: var(--ec-record);
+}
+
+.ec-node--reading {
+  width: 100%;
+  border-color: var(--ec-reading);
+  border-style: dashed;
+}
+
+.ec-arch__ways {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ec-bars figcaption {
+  font-size: 1.35em;
+}
+
+.ec-fig.ec-bars ul {
+  display: grid;
+  gap: 3cqw;
+  margin-block: 4cqw 3cqw;
+}
+
+.ec-bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3em 1em;
+  align-items: baseline;
+}
+
+.ec-bars strong {
+  font-size: 1.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec-bars i {
+  grid-column: 1 / -1;
+  height: 1.2cqw;
+  border-radius: 99px;
+  background: var(--ec-record);
+}
+
+.ec-bars li:first-child i {
+  background: var(--ec-quiet);
+}
+
+.ec-bars small,
+.ec-bars > p {
+  grid-column: 1 / -1;
+  color: var(--ec-quiet);
+  font-size: 0.85em;
+}
+
+/* A phone's picture: the functions in two rows without their region names, closer together. */
+@container (max-width: 420px) {
+  .ec-fig.ec-arch {
+    padding-block: 1cqw;
+  }
+
+  .ec-arch__flow {
+    gap: 1.4cqw;
+  }
+
+  .ec-arch__flow > * + *::before {
+    height: 1.4cqw;
+  }
+
+  .ec-fig .ec-node {
+    padding-block: 0.1em;
+  }
+
+  .ec-fig .ec-arch__functions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ec-arch__functions small {
+    display: none;
+  }
+}

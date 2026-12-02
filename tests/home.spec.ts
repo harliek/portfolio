@@ -1,16 +1,16 @@
 import { test, expect, open, noOverflow } from './support'
-test('all nine tiles have unique working destinations and captions',async({page})=>{
+test('all ten tiles have unique working destinations and captions',async({page})=>{
   await open(page,'/')
-  const links=page.locator('.plane');await expect(links).toHaveCount(9)
+  const links=page.locator('.plane');await expect(links).toHaveCount(10)
   const hrefs=await links.evaluateAll(es=>es.map(e=>e.getAttribute('href')))
-  expect(new Set(hrefs).size).toBe(9)
-  await expect(page.locator('.plane__line')).toHaveCount(9)
+  expect(new Set(hrefs).size).toBe(10)
+  await expect(page.locator('.plane__line')).toHaveCount(10)
   await noOverflow(page)
 })
 test('the grid: rows in order, centred, footage in view and posters under reduced motion',async({page,isMobile})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});await open(page,'/')
   const items=page.locator('.work-grid__item')
-  expect(await items.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.id))).toEqual(['creative','about','client-work','cafepress-uk','pdr-control','merchandising-platform','spreadsheet-agent','jumpstart-finance','ai-leasing-agent'])
+  expect(await items.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.id))).toEqual(['creative','about','client-work','cafepress-uk','pdr-control','extended-cognition','merchandising-platform','spreadsheet-agent','jumpstart-finance','ai-leasing-agent'])
   if(!isMobile){
     // Three to a row, each row centred.
     const rows=await items.evaluateAll(es=>{
@@ -19,7 +19,7 @@ test('the grid: rows in order, centred, footage in view and posters under reduce
       const w=document.documentElement.clientWidth
       return [...by.values()].map(rs=>({n:rs.length,off:Math.abs(rs[0].left-(w-rs[rs.length-1].right))}))
     })
-    expect(rows.map(r=>r.n)).toEqual([3,3,3])
+    expect(rows.map(r=>r.n)).toEqual([3,3,3,1])
     for(const r of rows)expect(r.off).toBeLessThan(2)
   }
   // Footage is loaded for a tile once it is in view, and an ordinary scroll ends with the footer after the last row.

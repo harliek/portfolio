@@ -9,6 +9,7 @@ A static React site presented as a persistent “presentation frame”: a dark a
 | `/` | Home: identity, the project stage (auto-advancing under strict rules; `← 01 / 05 → Pause`), “Explore work” index (`/#all-projects`), contact line |
 | `/work/planetart` · `/work/valiance` · `/work/spreadsheet-agent` · `/work/jumpstart` · `/work/shift` | Case studies: 01 Overview · 02 Insight · 03 Decision · 04 Outcome |
 | `/work/pdr-control` | PDR Control: four sections beside Harlie's recording of the prototype. Media from `node scripts/prepare-media.mjs pdr` |
+| `/work/extended-cognition` | Extended Cognition (branch only, unpublished): eight sections beside a recording of the prototype with synthetic data. Media from `node scripts/prepare-media.mjs ec` |
 | `/art` | Selected drawings (lazy) |
 | `/film` | Featured short film, short films, client and production work (lazy; YouTube loads only after a click, privacy-enhanced) |
 | `/about` | About, contact, and a closing sequence of drawings and film (lazy) |

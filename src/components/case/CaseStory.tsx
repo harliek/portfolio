@@ -73,6 +73,10 @@ export type Stage =
       rate?: number
       /** The name of the control that opens the recording larger ("Play dashboard demo"). */
       action?: string
+      /** A figure held over the recording while its step is current (one entry per step; null shows the recording). */
+      figures?: readonly (ReactNode | null)[]
+      /** The recording's length (s), where the last step's part does not end it. */
+      duration?: number
     }
   | { kind: 'layers'; aspect: number; layers: readonly StageLayer[]; show: readonly number[]; /** The colour of any sliver left around a picture whose proportions differ a little. */ screen?: string; /** A short neutral label for pictures without their own. */ label?: string }
   | { kind: 'phones'; phones: readonly { image: ImageId; name: string; step: number | readonly number[] }[]; /** One picture of all the phones, opened larger on a click. */ all?: ImageId; /** A short neutral label under the phones. */ label?: string }
@@ -1203,7 +1207,7 @@ function VideoDialog({ src, poster, title, width, height, duration, start, rate,
 }
 
 function StageView({ stage, active, bind, name }: { stage: Stage; active: number; bind: Bind; name: string }) {
-  if (stage.kind === 'video') return <VideoStage stage={stage} bind={bind} name={name} />
+  if (stage.kind === 'video') return <VideoStage stage={stage} active={active} bind={bind} name={name} />
   if (stage.kind === 'phones') return <PhoneRow stage={stage} active={active} />
   return <GalleryStage stage={stage} active={active} />
 }
@@ -1304,7 +1308,7 @@ function playWhenVisible(video: HTMLVideoElement, wanted: () => boolean = () => 
 }
 
 /** The recording: playing by itself (`play`, `free`), and one still per step under reduced motion. */
-function VideoStage({ stage, bind, name }: { stage: Extract<Stage, { kind: 'video' }>; bind: Bind; name: string }) {
+function VideoStage({ stage, active, bind, name }: { stage: Extract<Stage, { kind: 'video' }>; active: number; bind: Bind; name: string }) {
   const reduced = useReducedMotion()
   const ref = useRef<HTMLVideoElement>(null)
   const [zoom, setZoom] = useState<{ from: HTMLElement; at: number } | null>(null)
@@ -1525,7 +1529,7 @@ function VideoStage({ stage, bind, name }: { stage: Extract<Stage, { kind: 'vide
           <MiniControls
             video={ref}
             label={`${name} recording`}
-            marks={stage.segments.map(([start]) => start)}
+            marks={[...new Set(stage.segments.map(([start]) => start))]}
             onUse={() => ctl.current?.use()}
             onPlay={() => ctl.current?.play()}
             onPause={() => ctl.current?.pause()}
@@ -1547,6 +1551,7 @@ function VideoStage({ stage, bind, name }: { stage: Extract<Stage, { kind: 'vide
           disableRemotePlayback
           aria-label={stage.label}
         />
+        {stage.figures?.[active]}
       </MediaBox>
       {/* Outside the picture, so the larger view's pointer never tilts or enlarges the picture behind it. The whole
           recording (dialogSrc) when the page plays a shorter cut of it. */}
@@ -1557,7 +1562,7 @@ function VideoStage({ stage, bind, name }: { stage: Extract<Stage, { kind: 'vide
           title={`${name} recording`}
           width={stage.width}
           height={stage.height}
-          duration={stage.segments[stage.segments.length - 1][1]}
+          duration={stage.duration ?? stage.segments[stage.segments.length - 1][1]}
           start={zoom.at}
           rate={stage.rate ?? 1}
           trigger={zoom.from}

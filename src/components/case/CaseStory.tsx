@@ -214,6 +214,8 @@ const WHEEL_MIN = 4
 const WHEEL_MERGE = 4
 /** The longest a move made here counts as under way after the page last scrolled (ms), where no scrollend comes. */
 const AIM_WAIT = 1000
+/** When a move back to about where the page reads is looked at again (ms; settleBack). */
+const BACK_CHECK = 250
 /** How far from a place the page may rest and still be there (px): the browsers' own snapping rounds. */
 const AT_PLACE = 3
 
@@ -711,6 +713,20 @@ export function CaseStory({ title, meta, lede, steps, stage }: { title: string; 
       window.clearTimeout(aimEnd)
       aimEnd = window.setTimeout(() => (aim = null), AIM_WAIT)
     }
+    /*
+     * A move back to where the page still reads, made before the move before it has shown (Space then Shift+Space, 60ms
+     * apart): Chromium started the first move, stopped it a few pixels in and sent no scrollend, so the page stayed off
+     * its place and the safety net never ran (2026-12-02: 6 of 25 runs of case-snap's quick presses). Looked at again
+     * shortly after, and put there.
+     */
+    let backCheck = 0
+    const settleBack = (to: number) => {
+      window.clearTimeout(backCheck)
+      if (Math.abs(window.scrollY - to) > AT_PLACE) return
+      backCheck = window.setTimeout(() => {
+        if (live && aim === to && Math.abs(window.scrollY - to) > AT_PLACE) window.scrollTo({ top: to, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
+      }, BACK_CHECK)
+    }
     // The page cannot scroll (the phone menu or a dialog open) and keeps its own keys and wheel then.
     const locked = () => root.classList.contains('is-dialog-open') || root.classList.contains('is-menu-open')
     /*
@@ -729,6 +745,7 @@ export function CaseStory({ title, meta, lede, steps, stage }: { title: string; 
       widen()
       aim = to
       aimed()
+      settleBack(to)
       window.scrollTo({ top: to, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
     }
     /*
@@ -954,6 +971,7 @@ export function CaseStory({ title, meta, lede, steps, stage }: { title: string; 
     return () => {
       live = false
       slideSheet?.remove()
+      window.clearTimeout(backCheck)
       window.clearTimeout(settleEnd)
       window.clearTimeout(aimEnd)
       cancelAnimationFrame(keepFrame)

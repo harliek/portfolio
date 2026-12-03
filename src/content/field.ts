@@ -48,12 +48,24 @@ export interface FieldProject {
   id: ProjectId | 'about' | 'creative'
   title: string
   line: string
+  /** Shown first and larger, across the grid's width where three stand to a row (ProjectGrid, home.css). */
+  featured?: boolean
   media: PlaneMedia
   /** Accessible description of the plane's picture (for the link's name). */
   alt: string
 }
 
 export const FIELD: readonly FieldProject[] = [
+  {
+    // Added 2026-12-02: first, and featured across the grid's width (Harlie's request). The prototype's opening view
+    // with synthetic data, the brain alone, the thread's steps lighting in turn.
+    id: 'extended-cognition',
+    featured: true,
+    title: 'Extended Cognition',
+    line: 'Can AI strengthen human intelligence? A research prototype for connected, evidence-linked memory',
+    media: { kind: 'video', src: '/media/video/ec-tile-1280.mp4', poster: '/media/img/ec-tile-poster-1280.webp', position: '50% 50%' },
+    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with one thread drawn through it',
+  },
   {
     id: 'creative',
     title: 'Creative Portfolio',
@@ -102,15 +114,6 @@ export const FIELD: readonly FieldProject[] = [
     line: 'Measured, technician-guided paintless dent repair',
     media: { kind: 'video', src: '/media/video/pdr-tile-car-960.mp4', poster: '/media/img/pdr-tile-car-poster-960.webp', position: '50% 50%' },
     alt: 'The PDR Control prototype opening on a Rivian R1S, the vehicle turning before the damaged door is chosen',
-  },
-  {
-    // Added 2026-12-02, beside PDR Control (Harlie's request: next to the Rivian project). The prototype's opening
-    // view with synthetic data, the thread's steps lighting in turn.
-    id: 'extended-cognition',
-    title: 'Extended Cognition',
-    line: 'A research prototype for connected, evidence-linked memory',
-    media: { kind: 'video', src: '/media/video/ec-tile-960.mp4', poster: '/media/img/ec-tile-poster-960.webp', position: '50% 50%' },
-    alt: 'The Extended Cognition prototype: a luminous point-cloud brain with one thread drawn through it',
   },
   {
     id: 'merchandising-platform',

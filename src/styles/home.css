@@ -588,6 +588,36 @@
   min-width: 0;
 }
 
+/*
+ * The featured project (field.ts), first: across the row, its picture two columns wide and its words in the third. The
+ * other nine stand three to a row. Below 900px it is one tile like the rest, so ten stand in whole rows of two.
+ */
+@media (min-width: 900px) {
+  .work-grid__item[data-featured] {
+    flex-basis: 100%;
+  }
+
+  .work-grid__item[data-featured] .plane {
+    display: grid;
+    grid-template-columns: calc((200% + var(--work-gap)) / 3) minmax(0, 1fr);
+    column-gap: var(--work-gap);
+    align-items: center;
+  }
+
+  .work-grid__item[data-featured] .plane__frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .work-grid__item[data-featured] .plane__title {
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .work-grid__item[data-featured] .plane__line {
+    font-size: 1.05rem;
+  }
+}
+
 /* Tablets: two to a row; phones: one. */
 @media (max-width: 899.98px) {
   .work-grid__item {

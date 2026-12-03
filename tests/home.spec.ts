@@ -10,16 +10,16 @@ test('all ten tiles have unique working destinations and captions',async({page})
 test('the grid: rows in order, centred, footage in view and posters under reduced motion',async({page,isMobile})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});await open(page,'/')
   const items=page.locator('.work-grid__item')
-  expect(await items.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.id))).toEqual(['creative','about','client-work','cafepress-uk','pdr-control','extended-cognition','merchandising-platform','spreadsheet-agent','jumpstart-finance','ai-leasing-agent'])
+  expect(await items.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.id))).toEqual(['extended-cognition','creative','about','client-work','cafepress-uk','pdr-control','merchandising-platform','spreadsheet-agent','jumpstart-finance','ai-leasing-agent'])
   if(!isMobile){
-    // Three to a row, each row centred.
+    // The featured project across the first row, then three to a row, each row centred.
     const rows=await items.evaluateAll(es=>{
       const by=new Map<number,DOMRect[]>()
       for(const e of es){const r=e.getBoundingClientRect();const k=Math.round(r.top);by.set(k,[...(by.get(k)??[]),r])}
       const w=document.documentElement.clientWidth
       return [...by.values()].map(rs=>({n:rs.length,off:Math.abs(rs[0].left-(w-rs[rs.length-1].right))}))
     })
-    expect(rows.map(r=>r.n)).toEqual([3,3,3,1])
+    expect(rows.map(r=>r.n)).toEqual([1,3,3,3])
     for(const r of rows)expect(r.off).toBeLessThan(2)
   }
   // Footage is loaded for a tile once it is in view, and an ordinary scroll ends with the footer after the last row.

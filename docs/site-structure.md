@@ -61,7 +61,7 @@ Everything that moves reads it: the carousel (static arrangement), the backgroun
 
 ## Case-study layout
 
-Extended Cognition (`/work/extended-cognition`, branch `case/extended-cognition`, unpublished) is a told page of eight sections. Its video stage uses two optional fields: `figures` (a figure held over the recording while its section is current: the architecture and the claim-checking result, `src/styles/pages/extended-cognition.css`) and `duration` (the recording's length, since the last section replays the opening). The homepage grid then holds ten tiles, so AI Leasing Agent stands alone in a fourth row.
+Extended Cognition (`/work/extended-cognition`, branch `case/extended-cognition`, unpublished) is a told page of nine sections. Its video stage uses two optional fields: `figures` (a figure held over the recording while its section is current: ideas and behaviour, architecture, claim checking, built and not yet; `src/styles/pages/extended-cognition.css`) and `duration` (the recording's length, since the last section replays the opening). On the homepage it is first and featured (`featured` in field.ts): from 900px it takes the first row, picture two columns wide, with the other nine in three rows; below that it is an ordinary tile, ten in five rows of two on tablets.
 
 ### Told case pages: reading and scrolling
 

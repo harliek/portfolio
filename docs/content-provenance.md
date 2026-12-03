@@ -551,6 +551,12 @@ Harlie's brief of 2026-09-29 supersedes the 2026-09-28 copy above wherever they 
 
 ## Extended Cognition (2026-12-02, unpublished; awaiting Harlie's review)
 
-Sources are in the project's repository (`External Mind`). The research question and the earlier Salesforce and Agentforce version: Harlie's project brief. "Built with AI coding assistance": the prototype was built in Claude Code. "Memory research treats events, facts and skills as partly separate": the project's scientific foundations (`docs/00-scientific-foundations.md`; Squire 2004). The 17-month thread and its five parts of mind: the prototype's view of thread "From 'give it five years' to head" (a model's reading of synthetic records). Trained classifiers: `docs/m3-adapter-run1.md`, `docs/m-trained-gate.md`. Claim checking, 20 of 76 and 7 of 73 sentences not fully supported: `docs/m-claim-checking.md` (13 questions, one run, AI judge, no human labels). All data shown is synthetic; Nadia is fictional.
+Sources are in the project's repository (`External Mind`).
 
-For Harlie to confirm: the wording of the motivation, the role line, and the statement about AI assistance.
+- Motivation and ownership (originated the concept, designed the architecture and interaction, developed it with AI-assisted software development, set the epistemic rules, directed development, evaluated and refined): Harlie's brief of 2026-12-02. "A fascination with intelligence led me to study cognitive science and data science": the same brief and the About page.
+- Ideas and behaviour: `docs/00-scientific-foundations.md` (references verified there; inspiration, not validation) and the modules `analyses.py`, `organize.py`, `belief.py`, `mindmodel.py`, `guide_deep.py`. 31 candidate pairs (3 conflicts, 19 changes, 1 ambivalence, 4 restatements, 4 unrelated): `evaluation/results/mind_demo4.json`, one model, unverified. No demonstrated knowledge in the demo: its 18 knowledge records are exposure, claimed or familiar.
+- A reading marked fair or wrong is saved (`<workspace>.mind_feedback.json`) and shown; the guide does not read it.
+- The thread: "From 'give it five years' to head", 17 months, five parts of mind, none of them skill.
+- Trained models: `docs/m3-adapter-run1.md`, `docs/m-trained-gate.md`.
+- Claim checking: `docs/m-claim-checking.md`. 20 of 76 and 7 of 73 not fully supported (the draft before and after the second pass); 13 questions, one run, AI judge; ten used to tune the answering prompt, three held out (6 of 17 to 2 of 17).
+- Recording: synthetic data; the guide answer is real, replayed after 2.6s (live 13.7s).

@@ -101,32 +101,6 @@ export const PHONE_SIZES = '(min-width: 1100px) 250px, (min-width: 900px) 20vw, 
 
 export const PROJECTS: Project[] = [
   {
-    // Added 2026-12-02 (branch case/extended-cognition; unpublished). First in the list (the phone menu's order); after PDR Control in the Previous and Next loop.
-    id: 'extended-cognition',
-    slug: 'extended-cognition',
-    order: 8,
-    name: 'Extended Cognition',
-    displayName: 'Extended Cognition',
-    displaySubtitle: 'A neuro-inspired memory and reasoning prototype',
-    label: 'Cognitive architecture research prototype',
-    summary: 'An ongoing independent research prototype exploring how AI could augment human cognition, using synthetic data.',
-    year: '2026',
-    dateRange: '2026, ongoing',
-    role: 'Independent project',
-    org: 'Independent',
-    status: 'Research prototype',
-    description: 'Connected, evidence-linked memory that can be explored and questioned.',
-    meta: { company: 'Independent research', role: 'Concept, research, interaction design and prototype development', dates: '2026, ongoing', status: 'Evolving prototype using synthetic data' },
-    cover: 'obj-extended-cognition',
-    // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
-    hero: [],
-    next: 'client-work',
-    seo: {
-      title: 'Extended Cognition',
-      description: 'An ongoing research prototype inspired by cognitive science: evidence-linked memory across functions of mind, explored visually and by conversation, with synthetic demonstration data.',
-    },
-  },
-  {
     id: 'client-work',
     slug: 'creative-production',
     order: 1,
@@ -310,6 +284,32 @@ export const PROJECTS: Project[] = [
     seo: {
       title: 'PDR Control',
       description: 'PDR Control: an interactive prototype of technician-guided paintless dent repair, with surface measurement, rule-based planning, a simulated connected instrument and verification by a second scan.',
+    },
+  },
+  {
+    // Added 2026-12-02 (branch case/extended-cognition; unpublished). Last in the list; after PDR Control in the Previous and Next loop.
+    id: 'extended-cognition',
+    slug: 'extended-cognition',
+    order: 8,
+    name: 'Extended Cognition',
+    displayName: 'Extended Cognition',
+    displaySubtitle: 'A brain-inspired AI architecture for extending human cognition',
+    label: 'Cognitive architecture research prototype',
+    summary: 'A brain-inspired functional prototype for augmenting memory, reasoning and learning, using synthetic data.',
+    year: '2026',
+    dateRange: '2026, ongoing',
+    role: 'Independent project',
+    org: 'Independent',
+    status: 'Research prototype',
+    description: 'A brain-inspired AI architecture for extending human cognition.',
+    meta: { company: 'Independent research', role: 'Concept, research, interaction design and prototype development', dates: '2026, ongoing', status: 'Evolving prototype using synthetic data' },
+    cover: 'obj-extended-cognition',
+    // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
+    hero: [],
+    next: 'client-work',
+    seo: {
+      title: 'Extended Cognition',
+      description: 'An interactive, brain-inspired AI architecture designed to augment human memory, reasoning and learning: a functional prototype shown with synthetic data.',
     },
   },
 ]

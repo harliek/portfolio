@@ -4,8 +4,8 @@ import { projectById, projectPath, type ProjectId } from './projects'
 /**
  * The homepage's projects, in Harlie's order of 2026-11-05, which is the grid's three rows (ProjectGrid): Creative
  * Portfolio (opens /creative/, marked as a link to another site), About me (opens the About page), Creative
- * Production; CafePress UK Market Strategy, PDR Control (added 2026-11-04), Merchandising Platform; AI Spreadsheet
- * Agent, Jumpstart Finance, AI Leasing Agent. The films sit in the rounded
+ * Production; Extended Cognition (added 2026-12-02), PDR Control (added 2026-11-04), Merchandising Platform; CafePress UK Market
+ * Strategy, AI Spreadsheet Agent, Jumpstart Finance; and AI Leasing Agent, centred under them. The films sit in the rounded
  * frame and play muted; the Jumpstart phones grow and shrink a little in turn, and the leasing conversation arrives
  * message by message. The field is one flat strip that loops endlessly and turns by itself. The phone menu lists the
  * case studies in the same order (projects.ts); Previous and Next keep their own loop.
@@ -48,24 +48,12 @@ export interface FieldProject {
   id: ProjectId | 'about' | 'creative'
   title: string
   line: string
-  /** Shown first and larger, across the grid's width where three stand to a row (ProjectGrid, home.css). */
-  featured?: boolean
   media: PlaneMedia
   /** Accessible description of the plane's picture (for the link's name). */
   alt: string
 }
 
 export const FIELD: readonly FieldProject[] = [
-  {
-    // Added 2026-12-02: first, and featured across the grid's width (Harlie's request). The prototype's opening view
-    // with synthetic data, the brain alone, the thread's steps lighting in turn.
-    id: 'extended-cognition',
-    featured: true,
-    title: 'Extended Cognition',
-    line: 'Can AI strengthen human intelligence? A research prototype for connected, evidence-linked memory',
-    media: { kind: 'video', src: '/media/video/ec-tile-1280.mp4', poster: '/media/img/ec-tile-poster-1280.webp', position: '50% 50%' },
-    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with one thread drawn through it',
-  },
   {
     id: 'creative',
     title: 'Creative Portfolio',
@@ -95,16 +83,13 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'The Nickleby Capital interview film',
   },
   {
-    id: 'cafepress-uk',
-    title: 'CafePress UK Market Strategy',
-    line: 'UK market strategy and localized storefront concepts',
-    // Harlie's video for the tile (cafepress uk tile.mov, 2330x1234, 10.3s): 1.0 to 5.3s at its own speed, then the
-    // same in reverse, so the page scrolls down and back up in one seamless loop (8.5s; Harlie's requests). In the
-    // rounded frame like Creative Production, muted. Kept to the left so the CafePress logo stays in the frame.
-    media: { kind: 'video', src: '/media/video/cafepress-tile-960.mp4', poster: '/media/img/cafepress-tile-poster-960.webp', position: '25% 0%' },
-    // The recording shows the live US site, the model the UK research assessed (the case study's opening); it was
-    // described as if it were Harlie's UK prototype (Harlie's brief, 2026-09-28).
-    alt: 'A recording scrolling through CafePress Business’s US storefront, the model the UK research started from: custom products, categories, featured brands and customer reviews',
+    // Added 2026-12-02, in the second row with the other technical projects (Harlie's request). The prototype's brain
+    // with synthetic data, labels and panels hidden, its thread's points lighting in turn.
+    id: 'extended-cognition',
+    title: 'Extended Cognition',
+    line: 'A brain-inspired AI architecture for extending human cognition',
+    media: { kind: 'video', src: '/media/video/ec-tile-960.mp4', poster: '/media/img/ec-tile-poster-960.webp', position: '50% 50%' },
+    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with one thread drawn through it',
   },
   {
     // Added 2026-11-04; the middle of the second row (Harlie, 2026-11-05). The walkthrough's
@@ -123,6 +108,18 @@ export const FIELD: readonly FieldProject[] = [
     // through its site encode, merch-console-960.mp4, 56.3s): the whole walkthrough, muted at normal speed, looping.
     media: { kind: 'video', src: '/media/video/merch-console-960.mp4', poster: '/media/img/merch-console-poster-960.webp', position: '30% 50%' },
     alt: 'A recording of the Merchandising Platform prototype: the overview, the product catalog, a product’s reorder calculation, the inventory and the vendors',
+  },
+  {
+    id: 'cafepress-uk',
+    title: 'CafePress UK Market Strategy',
+    line: 'UK market strategy and localized storefront concepts',
+    // Harlie's video for the tile (cafepress uk tile.mov, 2330x1234, 10.3s): 1.0 to 5.3s at its own speed, then the
+    // same in reverse, so the page scrolls down and back up in one seamless loop (8.5s; Harlie's requests). In the
+    // rounded frame like Creative Production, muted. Kept to the left so the CafePress logo stays in the frame.
+    media: { kind: 'video', src: '/media/video/cafepress-tile-960.mp4', poster: '/media/img/cafepress-tile-poster-960.webp', position: '25% 0%' },
+    // The recording shows the live US site, the model the UK research assessed (the case study's opening); it was
+    // described as if it were Harlie's UK prototype (Harlie's brief, 2026-09-28).
+    alt: 'A recording scrolling through CafePress Business’s US storefront, the model the UK research started from: custom products, categories, featured brands and customer reviews',
   },
   {
     id: 'spreadsheet-agent',

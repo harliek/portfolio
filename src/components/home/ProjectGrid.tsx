@@ -97,7 +97,7 @@ export function ProjectGrid() {
             </>
           )
           return (
-            <li key={item.id} className="work-grid__item" data-id={item.id} data-featured={item.featured || undefined}>
+            <li key={item.id} className="work-grid__item" data-id={item.id}>
               {isExternalTile(item) ? (
                 <a
                   href={path}

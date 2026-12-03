@@ -1,75 +1,9 @@
-/* Extended Cognition's four figures, held over the recording. Sizes follow the picture's own width (cqw). */
-.page-extended-cognition {
-  --ec-ground: oklch(0.14 0.035 262);
-  --ec-edge: oklch(0.62 0.1 235 / 0.55);
-  --ec-node: oklch(0.22 0.055 258);
-  --ec-record: oklch(0.82 0.11 225);
-  --ec-reading: oklch(0.78 0.09 300);
-  --ec-quiet: oklch(0.76 0.03 255);
-}
-
-.ec-fig {
+/* Extended Cognition's one diagram, held over the recording while the architecture section is current. */
+.ec-arch {
   position: absolute;
   inset: 0;
   margin: 0;
-  padding: 3cqw 4cqw;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: var(--ec-ground);
-  color: var(--color-text);
-  font-size: clamp(8px, 1.9cqw, 17px);
-  line-height: 1.3;
-}
-
-.ec-fig p,
-.ec-fig ul,
-.ec-fig dl,
-.ec-fig dd {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Ideas and what they do. */
-.ec-science {
-  gap: 1.4cqw;
-  font-size: clamp(7.5px, 1.65cqw, 15px);
-}
-
-.ec-science figcaption,
-.ec-status p {
-  font-size: 1.3em;
-}
-
-.ec-science dl > div {
-  display: grid;
-  grid-template-columns: 27% 1fr;
-  gap: 1.5cqw;
-  align-items: center;
-  padding-block: 0.45em;
-  border-top: 1px solid var(--ec-edge);
-}
-
-.ec-science dt small {
-  margin-left: 0.5em;
-  color: var(--ec-record);
-  font-size: 0.78em;
-  white-space: nowrap;
-}
-
-.ec-science > p {
-  color: var(--ec-quiet);
-  font-size: 0.8em;
-}
-
-.ec-short {
-  display: none;
-}
-
-/* The architecture drawing (viewBox 800 x 436). */
-.ec-fig.ec-arch {
-  padding: 2cqw;
+  background: #050914;
 }
 
 .ec-arch svg {
@@ -77,176 +11,59 @@
   height: 100%;
 }
 
-.ec-box rect {
-  fill: var(--ec-node);
-  stroke: var(--ec-edge);
-}
-
-.ec-box--record rect {
-  stroke: var(--ec-record);
-}
-
-.ec-box--reading rect {
-  stroke: var(--ec-reading);
-  stroke-dasharray: 6 4;
-}
-
-.ec-box text {
-  fill: var(--color-text);
-  text-anchor: middle;
-}
-
-.ec-box__title {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.ec-box text.ec-box__sub {
-  fill: var(--ec-quiet);
-  font-size: 13.5px;
-}
-
-.ec-links path {
+.ec-arch .ec-ring {
   fill: none;
-  stroke: var(--ec-edge);
+  stroke: rgb(113 216 255 / 0.28);
+  stroke-dasharray: 2 6;
+}
+
+.ec-arch .ec-link {
+  fill: none;
+  stroke: rgb(113 216 255 / 0.5);
   stroke-width: 1.5;
-  marker-end: url(#ec-tip);
 }
 
-.ec-arch marker path {
-  fill: var(--ec-record);
+.ec-arch .ec-link--out {
+  stroke: rgb(190 168 255 / 0.55);
 }
 
-.ec-links path.ec-links__check {
-  stroke: var(--ec-record);
-  stroke-width: 2.25;
+.ec-arch .ec-node {
+  fill: #71d8ff;
 }
 
-.ec-links path.ec-links__judge {
-  stroke: var(--ec-reading);
-  stroke-dasharray: 3 4;
+.ec-arch .ec-node--out {
+  fill: #bea8ff;
 }
 
-.ec-labels text {
-  fill: var(--ec-quiet);
-  font-size: 13px;
+.ec-arch .ec-node--core {
+  fill: #e8f2ff;
 }
 
-.ec-arch__list {
-  display: none;
+.ec-arch text {
+  fill: #e8f2ff;
+  font-family: var(--font-sans);
 }
 
-/* Built, and not yet. */
-.ec-fig.ec-status {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-content: center;
-  gap: 4cqw;
+.ec-arch .ec-name {
+  font-size: 22px;
 }
 
-.ec-status > div {
-  padding-top: 0.8em;
-  border-top: 2px solid var(--ec-record);
+.ec-arch .ec-region {
+  fill: #8fa6cc;
+  font-size: 15px;
 }
 
-.ec-status > div + div {
-  border-top-color: var(--ec-reading);
-  border-top-style: dashed;
-}
-
-.ec-status li {
-  margin-top: 0.7em;
-}
-
-.ec-bars figcaption {
-  font-size: 1.35em;
-}
-
-.ec-fig.ec-bars ul {
-  display: grid;
-  gap: 3cqw;
-  margin-block: 4cqw 3cqw;
-}
-
-.ec-bars li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.3em 1em;
-  align-items: baseline;
-}
-
-.ec-bars strong {
-  font-size: 1.9em;
-  font-variant-numeric: tabular-nums;
-}
-
-.ec-bars i {
-  grid-column: 1 / -1;
-  height: 1.2cqw;
-  border-radius: 99px;
-  background: var(--ec-record);
-}
-
-.ec-bars li:first-child i {
-  background: var(--ec-quiet);
-}
-
-.ec-bars small,
-.ec-bars > p {
-  grid-column: 1 / -1;
-  color: var(--ec-quiet);
-  font-size: 0.85em;
-}
-
-/* A phone's picture: short forms, and the architecture as its list of relationships. */
-@container (max-width: 480px) {
-  .ec-fig.ec-science {
-    padding-block: 1cqw;
-    gap: 0.8cqw;
-  }
-
-  .ec-science dl {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 3cqw;
-  }
-
-  .ec-science dl > div {
-    display: block;
-    padding-block: 0.25em;
-  }
-
-  .ec-science dt small,
-  .ec-long,
-  .ec-science > p {
+/* A phone's picture: the names alone, larger. */
+@media (max-width: 599.98px) {
+  .ec-arch .ec-region:not(.ec-core-label) {
     display: none;
   }
 
-  .ec-short {
-    display: block;
-    color: var(--ec-quiet);
+  .ec-arch .ec-name {
+    font-size: 25px;
   }
 
-  .ec-arch svg {
-    display: none;
-  }
-
-  .ec-arch__list {
-    display: grid;
-    gap: 2cqw;
-    font-size: 9px;
-  }
-
-  .ec-arch__list dt {
-    color: var(--ec-record);
-  }
-
-  .ec-fig.ec-status {
-    padding-block: 1cqw;
-    font-size: 8px;
-  }
-
-  .ec-status li {
-    margin-top: 0.3em;
+  .ec-arch .ec-core-label {
+    font-size: 22px;
   }
 }

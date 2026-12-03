@@ -75,8 +75,8 @@ export type Stage =
       action?: string
       /** A figure held over the recording while its step is current (one entry per step; null shows the recording). */
       figures?: readonly (ReactNode | null)[]
-      /** The recording's length (s), where the last step's part does not end it. */
-      duration?: number
+      /** A short caption under the control line, where the recording's provenance needs one. */
+      note?: string
     }
   | { kind: 'layers'; aspect: number; layers: readonly StageLayer[]; show: readonly number[]; /** The colour of any sliver left around a picture whose proportions differ a little. */ screen?: string; /** A short neutral label for pictures without their own. */ label?: string }
   | { kind: 'phones'; phones: readonly { image: ImageId; name: string; step: number | readonly number[] }[]; /** One picture of all the phones, opened larger on a click. */ all?: ImageId; /** A short neutral label under the phones. */ label?: string }
@@ -291,13 +291,14 @@ const pillClear = (column: HTMLElement) => Math.max(0, Math.ceil(navShade().righ
  * media's own proportions with rounded corners and a soft glow (case-v16.css), the recording or screenshot filling it
  * whole (never cropped).
  */
-function MediaBox({ aspect, onZoom, zoomLabel, below, children }: { aspect: number; onZoom?: (trigger: HTMLElement) => void; zoomLabel?: string; below?: ReactNode; children: ReactNode }) {
+function MediaBox({ aspect, onZoom, zoomLabel, below, note, children }: { aspect: number; onZoom?: (trigger: HTMLElement) => void; zoomLabel?: string; below?: ReactNode; note?: string; children: ReactNode }) {
   return (
-    <div className={below ? 'story__stage story__box story__box--ctl' : 'story__stage story__box'} style={{ '--aspect': aspect } as CSSProperties}>
+    <div className={`story__stage story__box${below ? ' story__box--ctl' : ''}${note ? ' story__box--note' : ''}`} style={{ '--aspect': aspect } as CSSProperties}>
       <div className="story__screen">{children}</div>
       {onZoom && <ZoomButton onZoom={onZoom} label={zoomLabel} />}
       {/* Under the picture, inside the stage's room (the recording's control line; case-v16.css --ctl-room). */}
       {below}
+      {note && <p className="story__note">{note}</p>}
     </div>
   )
 }
@@ -1541,6 +1542,7 @@ function VideoStage({ stage, active, bind, name }: { stage: Extract<Stage, { kin
     <>
       <MediaBox
         aspect={stage.width / stage.height}
+        note={stage.note}
         zoomLabel={stage.action ?? 'Enlarge recording'}
         onZoom={(trigger) => setZoom({ from: trigger, at: ref.current?.currentTime ?? 0 })}
         below={
@@ -1580,7 +1582,7 @@ function VideoStage({ stage, active, bind, name }: { stage: Extract<Stage, { kin
           title={`${name} recording`}
           width={stage.width}
           height={stage.height}
-          duration={stage.duration ?? stage.segments[stage.segments.length - 1][1]}
+          duration={stage.segments[stage.segments.length - 1][1]}
           start={zoom.at}
           rate={stage.rate ?? 1}
           trigger={zoom.from}

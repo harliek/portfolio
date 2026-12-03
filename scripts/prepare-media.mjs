@@ -919,9 +919,11 @@ async function pdr() {
 /**
  * Extended Cognition (task `ec`). Sources in `Extended Cognition/` (git-ignored), recorded 2026-12-03 from the local
  * prototype with synthetic data (the person, Selin, is a fictional researcher; every frame says so). Made by the app
- * repository's evaluation/record_demo.mjs. demo-1440.mp4 and demo-1920.mp4 are one scripted take of 76s (home and a thread
- * 0, the thread traced across regions 14.7, the guide asked 34, her beliefs in the Prefrontal Cortex 51.4, the concept web
- * 64); its guide answer is a real answer captured from one live run and replayed, with a shorter wait than the live 12s.
+ * repository's evaluation/record_demo.mjs. demo-1440.mp4 and demo-1920.mp4 are one scripted take of 62s (home and a thread
+ * 0, the thread traced across regions 7.6, the guide asked 19.2, the Hippocampus chapter 34.8, a revised belief with its
+ * source in the Prefrontal Cortex 43.1, the concept web 52.6); its guide answer is a real answer captured from one live run
+ * and replayed, with a shorter wait than the live 12s. One 1.3s moment is cut (logged as cuts.json with the take). The
+ * previous Selin take is kept in `Extended Cognition/selin-take1-2026-12-03/`.
  * tile-master.mp4: the home view with everything but the brain hidden, cropped to the brain for the tile. home.png: the
  * home view as a still. The earlier take with Nadia is kept in `Extended Cognition/nadia-2026-12-02/`.
  */

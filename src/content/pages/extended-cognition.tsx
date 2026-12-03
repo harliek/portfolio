@@ -3,10 +3,11 @@
  * and length, the introduction and four sections beside the recording; the second section holds one diagram over it.
  * The words are Harlie's (brief of 2026-12-02). Sources: docs/content-provenance.md.
  *
- * The recording uses synthetic data only; the person in it is fictional. It runs at its own speed; the one thing
- * shortened is the guide's wait, a real captured answer replayed after 2.6s (live 13.7s), as the caption says.
- * Chapters (seconds): the brain and a thread 0, following the thread 10.4, asking the guide 39.9, how an answer and a
- * message are processed 60.7, a tentative pattern 77, end 95.
+ * The recording (2026-12-03) uses synthetic data only; the person in it, Selin, is a fictional researcher whose records
+ * follow one question: whether AI help builds understanding or mainly performance. It runs at its own speed; the one thing
+ * shortened is the guide's wait, a real captured answer replayed after 2.6s (live 12s), as the caption says.
+ * Chapters (seconds): the brain and a thread 0, the thread traced across regions with her own words 14.7, asking the
+ * guide 34, her beliefs over time 51.4, the concepts and how they relate 64, end 76.
  */
 export const EC = {
   title: 'Extended Cognition',
@@ -18,13 +19,13 @@ export const EC = {
   ),
   /** One part of the recording per section (seconds); under the diagram the recording is hidden. */
   segments: [
-    [0, 10.3],
-    [0, 10.3],
-    [10.4, 60.6],
-    [60.7, 95, 'hold'],
+    [0, 14.6],
+    [0, 14.6],
+    [14.7, 51.3],
+    [51.4, 75.8, 'hold'],
   ] as const,
-  stills: [3, 3, 54, 90],
-  note: 'Brain-inspired prototype, not a validated model · Synthetic data · Guide wait shortened',
+  stills: [8, 8, 40, 70],
+  note: 'Brain-inspired prototype, not a validated model · Fictional person, synthetic data · Guide wait shortened',
   steps: [
     {
       title: 'Concept',

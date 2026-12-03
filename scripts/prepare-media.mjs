@@ -917,11 +917,13 @@ async function pdr() {
 /* ------------------------------------------------------------------ */
 
 /**
- * Extended Cognition (task `ec`). Sources in `Extended Cognition/` (git-ignored), recorded 2026-12-02 from the local
- * prototype with synthetic data (the person, Nadia, is fictional; every frame says so). demo-1440.mp4 and demo-1920.mp4
- * are one scripted take of 95s (home 0, thread 10.4, guide 40, processing 60.7, pattern 77); its guide answer is a real
- * answer captured from an earlier live run and replayed, with a shorter wait than the live 13.7s. tile-master.mp4: the
- * home view without captions, labels hidden and cropped to the brain for the tile. home.png: the same view as a still.
+ * Extended Cognition (task `ec`). Sources in `Extended Cognition/` (git-ignored), recorded 2026-12-03 from the local
+ * prototype with synthetic data (the person, Selin, is a fictional researcher; every frame says so). Made by the app
+ * repository's evaluation/record_demo.mjs. demo-1440.mp4 and demo-1920.mp4 are one scripted take of 76s (home and a thread
+ * 0, the thread traced across regions 14.7, the guide asked 34, her beliefs in the Prefrontal Cortex 51.4, the concept web
+ * 64); its guide answer is a real answer captured from one live run and replayed, with a shorter wait than the live 12s.
+ * tile-master.mp4: the home view with everything but the brain hidden, cropped to the brain for the tile. home.png: the
+ * home view as a still. The earlier take with Nadia is kept in `Extended Cognition/nadia-2026-12-02/`.
  */
 // The tile shows the brain and its thread alone: the recording was made with labels, panels and controls hidden.
 const EC_TILE_CROP = 'crop=iw*0.8:ih*0.918:iw*0.2:0'

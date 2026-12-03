@@ -12,14 +12,14 @@ test('the grid: rows in order, centred, footage in view and posters under reduce
   const items=page.locator('.work-grid__item')
   expect(await items.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.id))).toEqual(['creative','about','client-work','extended-cognition','pdr-control','merchandising-platform','cafepress-uk','spreadsheet-agent','jumpstart-finance','ai-leasing-agent'])
   if(!isMobile){
-    // Three to a row, the tenth below them, each row centred.
+    // Three to a row, then the last four as two centred pairs (no lone tenth tile), each row centred.
     const rows=await items.evaluateAll(es=>{
       const by=new Map<number,DOMRect[]>()
       for(const e of es){const r=e.getBoundingClientRect();const k=Math.round(r.top);by.set(k,[...(by.get(k)??[]),r])}
       const w=document.documentElement.clientWidth
       return [...by.values()].map(rs=>({n:rs.length,off:Math.abs(rs[0].left-(w-rs[rs.length-1].right))}))
     })
-    expect(rows.map(r=>r.n)).toEqual([3,3,3,1])
+    expect(rows.map(r=>r.n)).toEqual([3,3,2,2])
     for(const r of rows)expect(r.off).toBeLessThan(2)
   }
   // Footage is loaded for a tile once it is in view, and an ordinary scroll ends with the footer after the last row.

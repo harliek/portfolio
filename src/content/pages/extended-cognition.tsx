@@ -36,7 +36,7 @@ export const EC = {
     },
     {
       title: 'Intelligent exploration',
-      text: 'An interactive cognitive environment and contextual AI assistant enable users to explore relationships across the mind. AI-generated interpretations are grounded in evidence and remain distinct from recorded experiences.',
+      text: 'An interactive cognitive environment and contextual AI assistant enable users to explore relationships across the mind. Each AI-generated interpretation is linked to the recorded experiences that support it and kept distinct from them.',
     },
     {
       title: 'Development',

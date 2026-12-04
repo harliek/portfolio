@@ -1111,6 +1111,35 @@
   }
 }
 
+/* A caption under the control line (Extended Cognition): the picture gives up its two lines as well. */
+.story__box--ctl.story__box--note {
+  --ctl-room: 114px;
+}
+
+.story__note {
+  margin: 4px 0 0;
+  min-height: 36px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cx-dim);
+}
+
+@media (max-width: 899.98px), (orientation: landscape) and (max-height: 540.98px) {
+  .story__box--ctl.story__box--note {
+    --ctl-room: 98px;
+  }
+}
+
+/* In the phones' band the picture keeps the other pages' size; the band grows by the caption. */
+@media (max-width: 899.98px) and (orientation: portrait), (max-width: 899.98px) and (min-height: 541px) {
+  .story__hold > .story__stage.story__box--ctl.story__box--note,
+  .story__stage.story__box--ctl.story__box--note {
+    width: min(100%, calc((var(--stage-h) - 58px) * var(--aspect, 1.6)));
+  }
+}
+
 /*
  * Hovering a step, the introduction's words or the details line lights it in the line's pink and rose glow, and its
  * letters or words swell under the pointer: the site-wide hover for words and sections, src/styles/lift.css and

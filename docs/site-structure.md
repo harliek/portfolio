@@ -61,6 +61,8 @@ Everything that moves reads it: the carousel (static arrangement), the backgroun
 
 ## Case-study layout
 
+Extended Cognition (`/work/extended-cognition`, branch `case/extended-cognition`, unpublished) is a told page of four sections. Its video stage uses two optional fields: `figures` (a figure held over the recording while its section is current: the architecture diagram, `src/styles/pages/extended-cognition.css`) and `note` (a short caption under the control line). On the homepage it is in the second row with PDR Control and Merchandising Platform; CafePress UK moved to the third row, and AI Leasing Agent stands centred under the three rows.
+
 ### Told case pages: reading and scrolling
 
 The five told case studies (CafePress UK, Merchandising Platform, Spreadsheet Agent, AI Leasing Agent, Jumpstart Finance) are composed by `CaseStory` (`src/components/case/CaseStory.tsx`, `src/styles/case-v16.css`), not the StickyVisual walkthrough described further down: the introduction and the steps in one column, the stage held beside them (below 900px wide, in a band held under the header).

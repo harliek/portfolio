@@ -553,3 +553,11 @@ Harlie's brief of 2026-09-29 supersedes the 2026-09-28 copy above wherever they 
 ## IXL Design Challenge (added 2026-12-02)
 
 Source: Harlie's interactive presentation for IXL Learning's Associate Product Manager design challenge, recovered from its final Netlify deployment (26 August 2026, v211). On 2026-12-03 Harlie asked for the most recent version, which replaced the 19 August one (the learner model) used first; the title changed from "IXL Adaptive Learning" to match. The four sections summarize the presentation's three users, its four feature ideas (Ask a question, Talk it out, Pin it for later, school-linked parent view) and its homework assignment specification. The page's statements describe what the presentation proposes. Nothing was built into IXL's product. The data shown is illustrative.
+## Extended Cognition (2026-12-02, unpublished; awaiting Harlie's review)
+
+Sources are in the project's repository (`External Mind`).
+
+- Page copy (introduction and four sections), the tile's line and the ownership statement: Harlie's brief of 2026-12-02, verbatim apart from sentence-case headings and the tile line's full stop.
+- The diagram: the five principles are modules or record kinds in the prototype (`docs/00-scientific-foundations.md`; inspiration, not validation); records keep the identifier of the message they came from.
+- Caption: the demonstration uses synthetic data; the recording runs at its own speed, and the guide's real answer is replayed after 2.6s (live 13.7s).
+- No evaluation result is shown on the page (Harlie's brief); the claim-checking figures remain in `docs/m-claim-checking.md`.

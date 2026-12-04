@@ -8,6 +8,7 @@ export const ROUTES = [
   ['/work/jumpstart', 'Jumpstart Finance'], ['/work/valiance', 'AI Leasing Agent'],
   ['/work/pdr-control', 'PDR Control'],
   ['/work/ixl', 'IXL Design Challenge'],
+  ['/work/extended-cognition', 'Extended Cognition'],
   ['/missing-page', 'Page not found'],
 ] as const
 export const test = base.extend<{ errorsChecked: void }>({

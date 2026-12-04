@@ -34,7 +34,7 @@
  * Playwright's Chromium (for the typographic cover and social image).
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, copyFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -956,6 +956,45 @@ async function ixl() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Extended Cognition                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Extended Cognition (task `ec`). Sources in `Extended Cognition/` (git-ignored), recorded 2026-12-03 from the local
+ * prototype with synthetic data (the person, Selin, is a fictional researcher; every frame says so). Made by the app
+ * repository's evaluation/record_demo.mjs. demo-1440.mp4 and demo-1920.mp4 are one scripted take of 62s (home and a thread
+ * 0, the thread traced across regions 7.6, the guide asked 19.2, the Hippocampus chapter 34.8, a revised belief with its
+ * source in the Prefrontal Cortex 43.1, the concept web 52.6); its guide answer is a real answer captured from one live run
+ * and replayed, with a shorter wait than the live 12s. One 1.3s moment is cut (logged as cuts.json with the take). The
+ * previous Selin take is kept in `Extended Cognition/selin-take1-2026-12-03/`.
+ * tile-master.mp4: the home view with everything but the brain hidden, cropped to the brain for the tile. home.png: the
+ * home view as a still. The earlier take with Nadia is kept in `Extended Cognition/nadia-2026-12-02/`.
+ */
+// The tile shows the brain and its thread alone: the recording was made with labels, panels and controls hidden.
+const EC_TILE_CROP = 'crop=iw*0.8:ih*0.918:iw*0.2:0'
+async function extendedCognition() {
+  const from = (f) => src(`Extended Cognition/${f}`)
+  copyFileSync(from('demo-1440.mp4'), join(VID, 'ec-recording-1440.mp4'))
+  copyFileSync(from('demo-1920.mp4'), join(VID, 'ec-recording-1920.mp4'))
+  run('ffmpeg', ['-y', '-v', 'error', '-i', from('tile-master.mp4'), '-map', '0:v:0', '-vf', `${EC_TILE_CROP},scale=960:-2:flags=lanczos,fps=30`,
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', join(VID, 'ec-tile-960.mp4')])
+  const tileFrame = join(CACHE, 'ec-tile-frame.png')
+  run('ffmpeg', ['-y', '-v', 'error', '-ss', '0.5', '-i', from('tile-master.mp4'), '-vf', EC_TILE_CROP, '-frames:v', '1', tileFrame])
+  for (const [name, input, w] of [['ec-recording-poster-1440', from('home.png'), 1440], ['ec-tile-poster-960', tileFrame, 960]]) {
+    await sharp(input).resize({ width: w }).jpeg({ quality: 86, mozjpeg: true }).toFile(join(IMG, `${name}.jpg`))
+    await sharp(input).resize({ width: w }).webp({ quality: 84, smartSubsample: true }).toFile(join(IMG, `${name}.webp`))
+    report.push(`${name}: ${w}`)
+  }
+  // The Work shelf's object: the home view with rounded corners on a transparent canvas, like PDR Control's.
+  const meta = await sharp(from('home.png')).metadata()
+  const r = Math.round(meta.width * 0.022)
+  const mask = Buffer.from(`<svg width="${meta.width}" height="${meta.height}"><rect width="100%" height="100%" rx="${r}" ry="${r}" fill="#fff"/></svg>`)
+  const rounded = join(CACHE, 'obj-extended-cognition.png')
+  await sharp(from('home.png')).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]).png().toFile(rounded)
+  await variants('obj-extended-cognition', rounded, [160, 240, 360, 480, 720, 960], { fallback: 'png', quality: 'ui' })
+}
+
+/* ------------------------------------------------------------------ */
 
 const task = process.argv[2] ?? 'all'
 ensure(CACHE); ensure(OUT); ensure(VID); ensure(IMG)
@@ -979,5 +1018,6 @@ if (task === 'objects' || task === 'all') await objects()
 if (task === 'pdr' || task === 'all') await pdr()
 if (task === 'ixl' || task === 'all') await ixl()
 if (task === 'pdr-stills' || task === 'pdr' || task === 'all') await pdrStills()
+if (task === 'ec' || task === 'all') await extendedCognition()
 console.log(report.join('\n'))
 if (existsSync(join(CACHE, 'dimensions.json'))) console.log('dimensions → .media-cache/dimensions.json')

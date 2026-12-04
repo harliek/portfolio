@@ -1,0 +1,69 @@
+/* Extended Cognition's one diagram, held over the recording while the architecture section is current. */
+.ec-arch {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: #050914;
+}
+
+.ec-arch svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ec-arch .ec-ring {
+  fill: none;
+  stroke: rgb(113 216 255 / 0.28);
+  stroke-dasharray: 2 6;
+}
+
+.ec-arch .ec-link {
+  fill: none;
+  stroke: rgb(113 216 255 / 0.5);
+  stroke-width: 1.5;
+}
+
+.ec-arch .ec-link--out {
+  stroke: rgb(190 168 255 / 0.55);
+}
+
+.ec-arch .ec-node {
+  fill: #71d8ff;
+}
+
+.ec-arch .ec-node--out {
+  fill: #bea8ff;
+}
+
+.ec-arch .ec-node--core {
+  fill: #e8f2ff;
+}
+
+.ec-arch text {
+  fill: #e8f2ff;
+  font-family: var(--font-sans);
+}
+
+.ec-arch .ec-name {
+  font-size: 22px;
+}
+
+.ec-arch .ec-region {
+  fill: #8fa6cc;
+  font-size: 15px;
+}
+
+/* A phone's picture: the names alone, larger. */
+@media (max-width: 599.98px) {
+  .ec-arch .ec-region:not(.ec-core-label) {
+    display: none;
+  }
+
+  .ec-arch .ec-name {
+    font-size: 25px;
+  }
+
+  .ec-arch .ec-core-label {
+    font-size: 22px;
+  }
+}

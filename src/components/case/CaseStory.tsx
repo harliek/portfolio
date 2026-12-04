@@ -73,6 +73,10 @@ export type Stage =
       rate?: number
       /** The name of the control that opens the recording larger ("Play dashboard demo"). */
       action?: string
+      /** A figure held over the recording while its step is current (one entry per step; null shows the recording). */
+      figures?: readonly (ReactNode | null)[]
+      /** A short caption under the control line, where the recording's provenance needs one. */
+      note?: string
     }
   | { kind: 'layers'; aspect: number; layers: readonly StageLayer[]; show: readonly number[]; /** The colour of any sliver left around a picture whose proportions differ a little. */ screen?: string; /** A short neutral label for pictures without their own. */ label?: string }
   | { kind: 'phones'; phones: readonly { image: ImageId; name: string; step: number | readonly number[] }[]; /** One picture of all the phones, opened larger on a click. */ all?: ImageId; /** A short neutral label under the phones. */ label?: string }
@@ -210,6 +214,8 @@ const WHEEL_MIN = 4
 const WHEEL_MERGE = 4
 /** The longest a move made here counts as under way after the page last scrolled (ms), where no scrollend comes. */
 const AIM_WAIT = 1000
+/** When a move back to about where the page reads is looked at again (ms; settleBack). */
+const BACK_CHECK = 250
 /** How far from a place the page may rest and still be there (px): the browsers' own snapping rounds. */
 const AT_PLACE = 3
 
@@ -285,13 +291,14 @@ const pillClear = (column: HTMLElement) => Math.max(0, Math.ceil(navShade().righ
  * media's own proportions with rounded corners and a soft glow (case-v16.css), the recording or screenshot filling it
  * whole (never cropped).
  */
-function MediaBox({ aspect, onZoom, zoomLabel, below, children }: { aspect: number; onZoom?: (trigger: HTMLElement) => void; zoomLabel?: string; below?: ReactNode; children: ReactNode }) {
+function MediaBox({ aspect, onZoom, zoomLabel, below, note, children }: { aspect: number; onZoom?: (trigger: HTMLElement) => void; zoomLabel?: string; below?: ReactNode; note?: string; children: ReactNode }) {
   return (
-    <div className={below ? 'story__stage story__box story__box--ctl' : 'story__stage story__box'} style={{ '--aspect': aspect } as CSSProperties}>
+    <div className={`story__stage story__box${below ? ' story__box--ctl' : ''}${note ? ' story__box--note' : ''}`} style={{ '--aspect': aspect } as CSSProperties}>
       <div className="story__screen">{children}</div>
       {onZoom && <ZoomButton onZoom={onZoom} label={zoomLabel} />}
       {/* Under the picture, inside the stage's room (the recording's control line; case-v16.css --ctl-room). */}
       {below}
+      {note && <p className="story__note">{note}</p>}
     </div>
   )
 }
@@ -707,6 +714,20 @@ export function CaseStory({ title, meta, lede, steps, stage }: { title: string; 
       window.clearTimeout(aimEnd)
       aimEnd = window.setTimeout(() => (aim = null), AIM_WAIT)
     }
+    /*
+     * A move back to where the page still reads, made before the move before it has shown (Space then Shift+Space, 60ms
+     * apart): Chromium started the first move, stopped it a few pixels in and sent no scrollend, so the page stayed off
+     * its place and the safety net never ran (2026-12-02: 6 of 25 runs of case-snap's quick presses). Looked at again
+     * shortly after, and put there.
+     */
+    let backCheck = 0
+    const settleBack = (to: number) => {
+      window.clearTimeout(backCheck)
+      if (Math.abs(window.scrollY - to) > AT_PLACE) return
+      backCheck = window.setTimeout(() => {
+        if (live && aim === to && Math.abs(window.scrollY - to) > AT_PLACE) window.scrollTo({ top: to, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
+      }, BACK_CHECK)
+    }
     // The page cannot scroll (the phone menu or a dialog open) and keeps its own keys and wheel then.
     const locked = () => root.classList.contains('is-dialog-open') || root.classList.contains('is-menu-open')
     /*
@@ -725,6 +746,7 @@ export function CaseStory({ title, meta, lede, steps, stage }: { title: string; 
       widen()
       aim = to
       aimed()
+      settleBack(to)
       window.scrollTo({ top: to, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
     }
     /*
@@ -950,6 +972,7 @@ export function CaseStory({ title, meta, lede, steps, stage }: { title: string; 
     return () => {
       live = false
       slideSheet?.remove()
+      window.clearTimeout(backCheck)
       window.clearTimeout(settleEnd)
       window.clearTimeout(aimEnd)
       cancelAnimationFrame(keepFrame)
@@ -1203,7 +1226,7 @@ function VideoDialog({ src, poster, title, width, height, duration, start, rate,
 }
 
 function StageView({ stage, active, bind, name }: { stage: Stage; active: number; bind: Bind; name: string }) {
-  if (stage.kind === 'video') return <VideoStage stage={stage} bind={bind} name={name} />
+  if (stage.kind === 'video') return <VideoStage stage={stage} active={active} bind={bind} name={name} />
   if (stage.kind === 'phones') return <PhoneRow stage={stage} active={active} />
   return <GalleryStage stage={stage} active={active} />
 }
@@ -1304,7 +1327,7 @@ function playWhenVisible(video: HTMLVideoElement, wanted: () => boolean = () => 
 }
 
 /** The recording: playing by itself (`play`, `free`), and one still per step under reduced motion. */
-function VideoStage({ stage, bind, name }: { stage: Extract<Stage, { kind: 'video' }>; bind: Bind; name: string }) {
+function VideoStage({ stage, active, bind, name }: { stage: Extract<Stage, { kind: 'video' }>; active: number; bind: Bind; name: string }) {
   const reduced = useReducedMotion()
   const ref = useRef<HTMLVideoElement>(null)
   const [zoom, setZoom] = useState<{ from: HTMLElement; at: number } | null>(null)
@@ -1519,13 +1542,14 @@ function VideoStage({ stage, bind, name }: { stage: Extract<Stage, { kind: 'vide
     <>
       <MediaBox
         aspect={stage.width / stage.height}
+        note={stage.note}
         zoomLabel={stage.action ?? 'Enlarge recording'}
         onZoom={(trigger) => setZoom({ from: trigger, at: ref.current?.currentTime ?? 0 })}
         below={
           <MiniControls
             video={ref}
             label={`${name} recording`}
-            marks={stage.segments.map(([start]) => start)}
+            marks={[...new Set(stage.segments.map(([start]) => start))]}
             onUse={() => ctl.current?.use()}
             onPlay={() => ctl.current?.play()}
             onPause={() => ctl.current?.pause()}
@@ -1547,6 +1571,7 @@ function VideoStage({ stage, bind, name }: { stage: Extract<Stage, { kind: 'vide
           disableRemotePlayback
           aria-label={stage.label}
         />
+        {stage.figures?.[active]}
       </MediaBox>
       {/* Outside the picture, so the larger view's pointer never tilts or enlarges the picture behind it. The whole
           recording (dialogSrc) when the page plays a shorter cut of it. */}

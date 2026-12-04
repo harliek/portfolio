@@ -24,6 +24,7 @@ export type ProjectId =
   | 'client-work'
   | 'pdr-control'
   | 'ixl-adaptive-learning'
+  | 'extended-cognition'
 
 /**
  * An image a case study shows first beside its heading, with the `sizes` its
@@ -287,7 +288,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    // Added 2026-12-02. Last in the list and in the Previous and Next loop (PDR Control → here → Creative Production).
+    // Added 2026-12-02. After PDR Control in the list and in the Previous and Next loop (PDR Control → here → Extended Cognition).
     id: 'ixl-adaptive-learning',
     slug: 'ixl',
     order: 8,
@@ -307,10 +308,36 @@ export const PROJECTS: Project[] = [
     cover: 'obj-ixl',
     // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
     hero: [],
-    next: 'client-work',
+    next: 'extended-cognition',
     seo: {
       title: 'IXL Design Challenge',
       description: 'A response to IXL Learning’s Associate Product Manager design challenge: features for students, teachers and parents, and a homework assignment that combines skills, lessons and videos.',
+    },
+  },
+  {
+    // Added 2026-12-02 (branch case/extended-cognition; unpublished). Last in the list; after IXL in the Previous and Next loop.
+    id: 'extended-cognition',
+    slug: 'extended-cognition',
+    order: 9,
+    name: 'Extended Cognition',
+    displayName: 'Extended Cognition',
+    displaySubtitle: 'A brain-inspired AI architecture for extending human cognition',
+    label: 'Cognitive architecture research prototype',
+    summary: 'A brain-inspired functional prototype for augmenting memory, reasoning and learning, using synthetic data.',
+    year: '2026',
+    dateRange: '2026, ongoing',
+    role: 'Independent project',
+    org: 'Independent',
+    status: 'Research prototype',
+    description: 'A brain-inspired AI architecture for extending human cognition.',
+    meta: { company: 'Independent research', role: 'Concept, research, interaction design and prototype development', dates: '2026, ongoing', status: 'Evolving prototype using synthetic data' },
+    cover: 'obj-extended-cognition',
+    // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
+    hero: [],
+    next: 'client-work',
+    seo: {
+      title: 'Extended Cognition',
+      description: 'An interactive, brain-inspired AI architecture designed to augment human memory, reasoning and learning: a functional prototype shown with synthetic data.',
     },
   },
 ]

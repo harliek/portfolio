@@ -25,6 +25,7 @@ export const routeChunks = {
   '/work/creative-production': () => import('./pages/work/ClientWork'),
   '/work/pdr-control': () => import('./pages/work/PDRControl'),
   '/work/ixl': () => import('./pages/work/IXLAdaptiveLearning'),
+  '/work/extended-cognition': () => import('./pages/work/ExtendedCognition'),
 } as const
 
 type ChunkPath = keyof typeof routeChunks
@@ -102,6 +103,7 @@ export const router = createBrowserRouter([
           { path: 'work/creative-production', lazy: lazyPage('/work/creative-production') },
           { path: 'work/pdr-control', lazy: lazyPage('/work/pdr-control') },
           { path: 'work/ixl', lazy: lazyPage('/work/ixl') },
+          { path: 'work/extended-cognition', lazy: lazyPage('/work/extended-cognition') },
           // Creative Production was Client Work at /work/shift.
           { path: 'work/shift', element: <Legacy to="/work/creative-production" /> },
           // Legacy links: the PlanetArt case study became CafePress UK; the

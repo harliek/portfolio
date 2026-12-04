@@ -10,6 +10,7 @@ A static React site presented as a persistent “presentation frame”: a dark a
 | `/work/planetart` · `/work/valiance` · `/work/spreadsheet-agent` · `/work/jumpstart` · `/work/shift` | Case studies: 01 Overview · 02 Insight · 03 Decision · 04 Outcome |
 | `/work/pdr-control` | PDR Control: four sections beside Harlie's recording of the prototype. Media from `node scripts/prepare-media.mjs pdr` |
 | `/work/ixl` | IXL Design Challenge: four sections beside a recording of the design challenge presentation. Media from `node scripts/prepare-media.mjs ixl` |
+| `/work/extended-cognition` | Extended Cognition (branch only, unpublished): four sections beside a recording of the prototype with synthetic data, one with a diagram. Media from `node scripts/prepare-media.mjs ec` |
 | `/art` | Selected drawings (lazy) |
 | `/film` | Featured short film, short films, client and production work (lazy; YouTube loads only after a click, privacy-enhanced) |
 | `/about` | About, contact, and a closing sequence of drawings and film (lazy) |

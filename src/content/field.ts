@@ -2,10 +2,10 @@ import type { ImageId } from './media'
 import { projectById, projectPath, type ProjectId } from './projects'
 
 /**
- * The homepage's projects, in Harlie's order of 2026-11-05, which is the grid's three rows (ProjectGrid): Creative
+ * The homepage's projects, in Harlie's order of 2026-12-03 and 2026-12-04, which is the grid's rows (ProjectGrid): Creative
  * Portfolio (opens /creative/, marked as a link to another site), About me (opens the About page), Creative
- * Production; CafePress UK Market Strategy, PDR Control (added 2026-11-04), Merchandising Platform; AI Spreadsheet
- * Agent, Jumpstart Finance, AI Leasing Agent. The films sit in the rounded
+ * Production; Jumpstart Finance, CafePress UK Market Strategy, AI Leasing Agent; Extended Cognition, AI Spreadsheet
+ * Agent, IXL Design Challenge; and Merchandising Platform and PDR Control, centred under them. The films sit in the rounded
  * frame and play muted; the Jumpstart phones grow and shrink a little in turn, and the leasing conversation arrives
  * message by message. The field is one flat strip that loops endlessly and turns by itself. The phone menu lists the
  * case studies in the same order (projects.ts); Previous and Next keep their own loop.
@@ -125,6 +125,15 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'An illustrative leasing conversation: a renter asks about a two-bedroom, a fee waiver and a unit hold, and the assistant answers the general questions and passes the requests to the leasing staff',
   },
   {
+    // Added 2026-12-02; after AI Leasing Agent, opening the third row (Harlie, 2026-12-04: "End of row 2"). The
+    // prototype's brain with synthetic data, labels and panels hidden, its thread's points lighting in turn.
+    id: 'extended-cognition',
+    title: 'Extended Cognition',
+    line: 'A brain-inspired AI architecture for extending human cognition',
+    media: { kind: 'video', src: '/media/video/ec-tile-960.mp4', poster: '/media/img/ec-tile-poster-960.webp', position: '50% 50%' },
+    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with one thread drawn through it',
+  },
+  {
     id: 'spreadsheet-agent',
     title: 'AI Spreadsheet Agent',
     line: 'Written requests into reviewable plans and editable sheets',
@@ -151,7 +160,7 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'A recording of the Merchandising Platform prototype: the overview, the product catalog, a product’s reorder calculation, the inventory and the vendors',
   },
   {
-    // Added 2026-11-04; last, alone on the fourth row (Harlie, 2026-12-03). The walkthrough's
+    // Added 2026-11-04; last, beside Merchandising Platform on the last row (Harlie, 2026-12-03 and 2026-12-04). The walkthrough's
     // beginning on the car (the first 11s of Harlie's recording), muted, looping (Harlie's choice).
     id: 'pdr-control',
     title: 'PDR Control',

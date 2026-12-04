@@ -179,6 +179,14 @@ export const IMAGES = {
     timestamp: 1,
     notes: 'Harlie\'s presentation for IXL Learning\'s design challenge, August 2026; illustrative data.',
   }),
+  // Extended Cognition (2026-12-02): a real screen of the local prototype with synthetic data (task `ec`).
+  'obj-extended-cognition': img({
+    id: 'obj-extended-cognition', file: 'obj-extended-cognition', width: 1920, height: 1045, widths: [160, 240, 360, 480, 720, 960], fallback: 'png', transparent: true,
+    alt: 'Extended Cognition’s opening view: a luminous point-cloud brain with one thread drawn through it, beside the thread’s title.',
+    provenance: 'prototype-recording', synthetic: true,
+    source: 'Extended Cognition/home.png', role: 'Work shelf and next-project thumbnail',
+    notes: 'Recorded 2026-12-02 from the local prototype; the person shown is fictional.',
+  }),
   // PDR Control's case gallery while the walkthrough is withheld (scripts/prepare-media.mjs, task `pdr-stills`): views
   // of the live prototype where no vehicle body shows.
   'pdr-diagnosis': img({

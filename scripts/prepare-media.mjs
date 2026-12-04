@@ -22,6 +22,7 @@
  *   node scripts/prepare-media.mjs tiles      # carousel tile artwork (final tiles/, 3:4 focal-point crops)
  *   node scripts/prepare-media.mjs objects    # carousel PNG objects (final png tiles/, trimmed, alpha kept)
  *   node scripts/prepare-media.mjs pdr        # PDR Control: walkthrough encodes, tile, posters, shelf object, stills
+ *   node scripts/prepare-media.mjs ixl        # IXL Design Challenge: walkthrough encodes, tile, posters, shelf object
  *   node scripts/prepare-media.mjs pdr-stills # PDR Control: the case page's gallery stills only
  *
  * Removed on 2026-09-29 with the files they made (git history keeps both): the `previews` task (edited 1.5× previews
@@ -912,6 +913,48 @@ async function pdr() {
   await variants('obj-pdr-control', rounded, [160, 240, 360, 480, 720, 960], { fallback: 'png', quality: 'ui' })
 }
 
+/**
+ * IXL Design Challenge (task `ixl`). The source is a frame-by-frame browser recording of Harlie's design challenge
+ * presentation as last deployed (26 August 2026), 1920×1200, 24 fps, 68.75s, no audio. The tile has its own master
+ * (IXL_TILE): one continuous 14s scroll from the cover through the four feature ideas, with no pauses (Harlie's requests,
+ * 2026-12-03: the tile should be colorful, not white, and should scroll). It is cropped to the right-hand area where
+ * the cover's shapes, the class overview and the idea mockups sit. The tile poster is its first frame.
+ */
+const IXL = 'IXL Design Challenge/ixl-walkthrough-master.mp4'
+const IXL_TILE = 'IXL Design Challenge/ixl-tile-master.mp4'
+async function ixl() {
+  const master = src(IXL)
+  const TILE_CROP = 'crop=1360:850:560:110,'
+  const enc = (out, scale, crf, cut = [], pre = '') => {
+    const file = join(VID, out)
+    run('ffmpeg', ['-y', '-v', 'error', ...cut, '-i', master, '-map', '0:v:0', '-vf', `${pre}scale=${scale}:flags=lanczos`,
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', '48', '-an', '-movflags', '+faststart', file])
+    report.push(`${file} ${statSync(file).size} bytes`)
+  }
+  enc('ixl-recording-1440.mp4', '1440:-2', 24)
+  enc('ixl-recording-1920.mp4', '1920:-2', 22)
+  {
+    const file = join(VID, 'ixl-tile-960.mp4')
+    run('ffmpeg', ['-y', '-v', 'error', '-i', src(IXL_TILE), '-map', '0:v:0', '-vf', `${TILE_CROP}scale=960:-2:flags=lanczos`,
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', '48', '-an', '-movflags', '+faststart', file])
+    report.push(`${file} ${statSync(file).size} bytes`)
+  }
+  for (const [name, at, w, pre, from] of [['ixl-recording-poster-1440', 1, 1440, '', master], ['ixl-tile-poster-960', 0, 960, TILE_CROP, src(IXL_TILE)]]) {
+    const frame = join(CACHE, `${name}.png`)
+    run('ffmpeg', ['-y', '-v', 'error', '-ss', String(at), '-i', from, ...(pre ? ['-vf', pre.slice(0, -1)] : []), '-frames:v', '1', frame])
+    await sharp(frame).resize({ width: w }).jpeg({ quality: 86, mozjpeg: true }).toFile(join(IMG, `${name}.jpg`))
+    await sharp(frame).resize({ width: w }).webp({ quality: 84, smartSubsample: true }).toFile(join(IMG, `${name}.webp`))
+    report.push(`${name}: ${w}`)
+  }
+  const frame = join(CACHE, 'ixl-recording-poster-1440.png')
+  const meta = await sharp(frame).metadata()
+  const r = Math.round(meta.width * 0.022)
+  const mask = Buffer.from(`<svg width="${meta.width}" height="${meta.height}"><rect width="100%" height="100%" rx="${r}" ry="${r}" fill="#fff"/></svg>`)
+  const rounded = join(CACHE, 'obj-ixl.png')
+  await sharp(frame).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]).png().toFile(rounded)
+  await variants('obj-ixl', rounded, [160, 240, 360, 480, 720, 960], { fallback: 'png', quality: 'ui' })
+}
+
 /* ------------------------------------------------------------------ */
 /* Extended Cognition                                                   */
 /* ------------------------------------------------------------------ */
@@ -975,6 +1018,7 @@ if (task === 'crops' || task === 'all') await crops()
 if (task === 'tiles' || task === 'all') await tiles()
 if (task === 'objects' || task === 'all') await objects()
 if (task === 'pdr' || task === 'all') await pdr()
+if (task === 'ixl' || task === 'all') await ixl()
 if (task === 'pdr-stills' || task === 'pdr' || task === 'all') await pdrStills()
 if (task === 'ec' || task === 'all') await extendedCognition()
 console.log(report.join('\n'))

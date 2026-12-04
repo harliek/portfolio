@@ -23,6 +23,7 @@ export type ProjectId =
   | 'jumpstart-finance'
   | 'client-work'
   | 'pdr-control'
+  | 'ixl-adaptive-learning'
   | 'extended-cognition'
 
 /**
@@ -280,17 +281,44 @@ export const PROJECTS: Project[] = [
     cover: 'obj-pdr-control',
     // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
     hero: [],
-    next: 'extended-cognition',
+    next: 'ixl-adaptive-learning',
     seo: {
       title: 'PDR Control',
       description: 'PDR Control: an interactive prototype of technician-guided paintless dent repair, with surface measurement, rule-based planning, a simulated connected instrument and verification by a second scan.',
     },
   },
   {
-    // Added 2026-12-02 (branch case/extended-cognition; unpublished). Last in the list; after PDR Control in the Previous and Next loop.
+    // Added 2026-12-02. After PDR Control in the list and in the Previous and Next loop (PDR Control → here → Extended Cognition).
+    id: 'ixl-adaptive-learning',
+    slug: 'ixl',
+    order: 8,
+    name: 'IXL Design Challenge',
+    displayName: 'IXL Design Challenge',
+    displaySubtitle: 'Feature ideas and homework assignments for IXL',
+    label: 'Product design challenge',
+    category: 'Product design challenge',
+    summary: 'A design challenge response proposing four features for students, teachers and parents, and a homework assignment for IXL.',
+    year: '2026',
+    dateRange: 'Aug 2026',
+    role: 'Associate Product Manager applicant',
+    org: 'IXL Learning design challenge',
+    status: 'Concept',
+    description: 'Feature ideas and homework assignments for IXL.',
+    meta: { company: 'IXL Learning (design challenge)', role: 'Research, product proposal and interactive presentation', dates: 'August 2026', status: 'Concept' },
+    cover: 'obj-ixl',
+    // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
+    hero: [],
+    next: 'extended-cognition',
+    seo: {
+      title: 'IXL Design Challenge',
+      description: 'A response to IXL Learning’s Associate Product Manager design challenge: features for students, teachers and parents, and a homework assignment that combines skills, lessons and videos.',
+    },
+  },
+  {
+    // Added 2026-12-02 (branch case/extended-cognition; unpublished). Last in the list; after IXL in the Previous and Next loop.
     id: 'extended-cognition',
     slug: 'extended-cognition',
-    order: 8,
+    order: 9,
     name: 'Extended Cognition',
     displayName: 'Extended Cognition',
     displaySubtitle: 'A brain-inspired AI architecture for extending human cognition',

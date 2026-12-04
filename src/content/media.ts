@@ -170,6 +170,15 @@ export const IMAGES = {
     timestamp: 5,
     notes: 'Harlie\'s screen recording of the finished prototype (Nov 3, 2026); synthetic scans, simulated hardware.',
   }),
+  // IXL Design Challenge (2026-12-02; the 26 August version from 2026-12-03): a frame of the design challenge presentation (task `ixl`).
+  'obj-ixl': img({
+    id: 'obj-ixl', file: 'obj-ixl', width: 1920, height: 1200, widths: [160, 240, 360, 480, 720, 960], fallback: 'png', transparent: true,
+    alt: 'The opening of the IXL design challenge presentation.',
+    provenance: 'prototype-recording', synthetic: true,
+    source: 'IXL Design Challenge/ixl-walkthrough-master.mp4 (frame at 1s)', role: 'Work shelf and next-project thumbnail',
+    timestamp: 1,
+    notes: 'Harlie\'s presentation for IXL Learning\'s design challenge, August 2026; illustrative data.',
+  }),
   // Extended Cognition (2026-12-02): a real screen of the local prototype with synthetic data (task `ec`).
   'obj-extended-cognition': img({
     id: 'obj-extended-cognition', file: 'obj-extended-cognition', width: 1920, height: 1045, widths: [160, 240, 360, 480, 720, 960], fallback: 'png', transparent: true,

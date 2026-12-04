@@ -490,6 +490,14 @@
     filter: brightness(1.12);
   }
 
+  /*
+   * The white-screen tiles grow on hover without the brightness lift (Harlie's request, 2026-12-03: they looked "very
+   * bright"; the lift pushed their light greys to pure white). Their footage is shown as recorded, not dimmed.
+   */
+  .work-grid__item:is([data-id='ixl-adaptive-learning'], [data-id='merchandising-platform'], [data-id='spreadsheet-agent']) .plane:hover .plane__frame {
+    filter: none;
+  }
+
 
   /* Hovering a tile lights its title to white (Harlie's request, 2026-09-27: no red on hover). */
   .plane:hover .plane__title {
@@ -591,7 +599,8 @@
 /*
  * Ten tiles would leave the tenth alone under three full rows. On desktop the list is a six-track grid with every tile two
  * tracks wide (the same width as the flex rows), and when the count leaves one over, the last four sit as two centred
- * pairs (3, 3, 2, 2) instead of 3, 3, 3, 1 (Harlie's brief, 2026-12-02). Tablets and phones keep the flex rows below.
+ * pairs (3, 3, 2, 2) instead of 3, 3, 3, 1 (Harlie's brief, 2026-12-02); when it leaves two over, the last two sit centred
+ * as a pair (eleven tiles: 3, 3, 3, 2). Tablets and phones keep the flex rows below.
  */
 @media (min-width: 900px) {
   .work-grid__list {
@@ -604,7 +613,8 @@
   }
 
   .work-grid__item:nth-last-child(4):nth-child(3n + 1),
-  .work-grid__item:nth-last-child(2):nth-child(3n) {
+  .work-grid__item:nth-last-child(2):nth-child(3n),
+  .work-grid__item:nth-last-child(2):nth-child(3n + 1) {
     grid-column: 2 / span 2;
   }
 }

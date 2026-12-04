@@ -83,13 +83,14 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'The Nickleby Capital interview film',
   },
   {
-    // Added 2026-12-02, in the second row with the other technical projects (Harlie's request). The prototype's brain
-    // with synthetic data, labels and panels hidden, its thread's points lighting in turn.
+    // Added 2026-12-02, in the second row with the other technical projects (Harlie's request). The recording's opening
+    // (0 to 7.5s): the prototype's brain with synthetic data and one thread drawn through it, its steps lighting in turn,
+    // with the caption saying the person is fictional and the data synthetic. New filename (2026-12-04) so browsers fetch the new cut.
     id: 'extended-cognition',
     title: 'Extended Cognition',
     line: 'A brain-inspired AI architecture for extending human cognition',
-    media: { kind: 'video', src: '/media/video/ec-tile-960.mp4', poster: '/media/img/ec-tile-poster-960.webp', position: '50% 50%' },
-    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with one thread drawn through it',
+    media: { kind: 'video', src: '/media/video/ec-tile-thread-960.mp4', poster: '/media/img/ec-tile-thread-poster-960.webp', position: '50% 50%' },
+    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with its regions labelled and one thread drawn through it',
   },
   {
     // Added 2026-11-04; the middle of the second row (Harlie, 2026-11-05). The walkthrough's

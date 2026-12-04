@@ -27,7 +27,7 @@ export const SHEET = {
   /** Harlie's text of 2026-10-12, verbatim, with the four sections below. */
   lede: (
     <p>
-      I independently designed and built an AI spreadsheet agent that turns written instructions into structured, editable spreadsheets.
+      I designed and built an AI spreadsheet agent that turns written instructions into structured, editable spreadsheets.
     </p>
   ),
   /**

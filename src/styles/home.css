@@ -490,6 +490,14 @@
     filter: brightness(1.12);
   }
 
+  /*
+   * The white-screen tiles grow on hover without the brightness lift (Harlie's request, 2026-12-03: they looked "very
+   * bright"; the lift pushed their light greys to pure white). Their footage is shown as recorded, not dimmed.
+   */
+  .work-grid__item:is([data-id='ixl-adaptive-learning'], [data-id='merchandising-platform'], [data-id='spreadsheet-agent']) .plane:hover .plane__frame {
+    filter: none;
+  }
+
 
   /* Hovering a tile lights its title to white (Harlie's request, 2026-09-27: no red on hover). */
   .plane:hover .plane__title {

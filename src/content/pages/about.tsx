@@ -4,8 +4,8 @@ import type { ImageId } from '../media'
  * Copy of the /about page (src/components/about/AboutContent.tsx).
  *
  * Sources (see docs/content-provenance.md):
- * - Introduction (brief v21): the label, name, descriptor and four short
- *   paragraphs (ABOUT.intro), Harlie's own text of 2026-10-12.
+ * - Introduction (brief v21): the label, name, descriptor and three short
+ *   paragraphs (ABOUT.intro), Harlie’s own text of 2026-12-03.
  * - Education: the résumé (public/resume/harlie-katz-resume.pdf). School,
  *   degree, minor, certificate and Sutardja Center, "Aug 2023 - May 2026"
  *   (years only on the site). GPA is left out on purpose. The three lines and
@@ -46,12 +46,11 @@ export const ABOUT = {
    * Product Strategy, Deployment & Implementation", which read as enterprise implementation only).
    */
   descriptor: 'AI product development, strategy, and prototyping',
-  /** Harlie's text of 2026-10-12, verbatim, in four paragraphs. */
+  /** Harlie's text of 2026-12-03, verbatim, in three paragraphs (replacing the four of 2026-10-12). */
   intro: [
-    'I recently graduated from UC Berkeley in three years, where I studied cognitive science and data science. I entered college fascinated by how people think and perceive the world, and became increasingly interested in the computational side of intelligence, particularly AI.',
-    'Across several industries, I’ve consistently identified opportunities for improvement and taken the initiative to develop new solutions.',
-    'Recognizing how quickly AI was advancing and its potential to fundamentally transform industries, I chose to graduate early to help shape how the technology is developed and applied.',
-    'I’m driven to help shape the next generation of AI products, identifying new opportunities, developing ambitious ideas, and turning them into working products.',
+    'Studying cognitive science and data science led me to explore the nature of intelligence, how it can be computationally modeled, and what its advancement means for the future of technology.',
+    'Recognizing the transformative potential of artificial intelligence across industries, I chose to graduate early to help shape how these technologies are developed and applied.',
+    'Across my experience in AI strategy, product development, and design, I’ve consistently identified opportunities to rethink existing systems and develop technological solutions. My ambition is to lead the development of intelligent products that redefine what technology can accomplish and expand human capabilities.',
   ],
   portraitLabel: 'Portrait of Harlie Katz',
 
@@ -64,8 +63,8 @@ export const ABOUT = {
     lines: ['B.A. in Cognitive Science – Data Science minor', 'Certificate in Entrepreneurship and Technology – Berkeley’s Sutardja Center'],
     /** Under the three lines, Harlie's wording (v26), without the colon (copy brief of 2026-09-29: no colons in authored copy). */
     coursework: 'Coursework in machine learning, data science, user experience, computer science, psychology, and human cognition',
-    /** Harlie's text of 2026-10-12, verbatim (the three-year degree is the registrar record: Fall 2023 to May 2026). */
-    text: ['I completed my Berkeley degree in three years, where I developed an interdisciplinary foundation for understanding how people think, how intelligent systems are built, and how technology can be designed around human behavior.'],
+    /** Harlie's text of 2026-12-03, verbatim (the three-year degree is the registrar record: Fall 2023 to May 2026). */
+    text: ['I completed my degree at UC Berkeley in three years, studying the cognitive and computational foundations of intelligence. My interdisciplinary education shaped how I approach technology, combining an understanding of human cognition, computational systems, and the principles of human-centered design.'],
   },
 
   /** Get in touch (Harlie's request, 2026-09-27): a name, an email address and a message (ContactForm.tsx). */

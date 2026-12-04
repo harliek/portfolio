@@ -19,7 +19,7 @@ export const PDR = {
   meta: ['Independent Product Development · 2026'],
   lede: (
     <p>
-      I independently designed and built PDR Control, an interactive prototype that guides less experienced technicians through paintless dent repair, using synthetic scans and simulated hardware.
+      I designed and built PDR Control, an interactive prototype that guides less experienced technicians through paintless dent repair, using synthetic scans and simulated hardware.
     </p>
   ),
   /** One part of the recording per section (seconds; the last plays once and holds). */

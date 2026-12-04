@@ -1,5 +1,7 @@
 /**
- * PDR Control (added 2026-11-04; Harlie's request of 2026-11-05: the same format and length as the other told cases,
+ * Rivian Applied Intelligence Case (Harlie, 2026-12-04: the PDR project framed as the case study it was, her response
+ * to Rivian's Applied Intelligence case challenge; the challenge as stated in her presentation, slide 1). The product is
+ * still PDR Control. PDR Control (added 2026-11-04; Harlie's request of 2026-11-05: the same format and length as the other told cases,
  * with no buttons): the introduction and four sections on the left, the recording fixed beside them, playing the part
  * each section describes.
  *
@@ -15,11 +17,11 @@
  * 167, rescan 180, outcome 185, expert review 194, PDR Expert 203, end 209.8.
  */
 export const PDR = {
-  title: 'PDR Control',
-  meta: ['Independent Product Development · 2026'],
+  title: 'Rivian Applied Intelligence Case',
+  meta: ['Applied AI Product Development · 2026'],
   lede: (
     <p>
-      I designed and built PDR Control, an interactive prototype that guides less experienced technicians through paintless dent repair, using synthetic scans and simulated hardware.
+      Rivian’s Applied Intelligence case challenge asked how someone with minimal paintless dent repair experience could produce expert-quality work. In response, I designed and built PDR Control, an interactive prototype that guides less experienced technicians through the repair, using synthetic scans and simulated hardware.
     </p>
   ),
   /** One part of the recording per section (seconds; the last plays once and holds). */

@@ -263,28 +263,31 @@ export const PROJECTS: Project[] = [
   {
     // Added 2026-11-04. Last in the Previous and Next loop (Jumpstart Finance → PDR Control → Creative Production), so
     // no other page's order, side or neighbours change; first among the case studies on the homepage (field.ts).
+    // Framed as Harlie's response to Rivian's Applied Intelligence case challenge (Harlie, 2026-12-04), as the
+    // presentation itself is titled (Rivian/rivian-pdr-keynote-case); the product keeps its name, PDR Control.
     id: 'pdr-control',
     slug: 'pdr-control',
     order: 7,
-    name: 'PDR Control',
-    displayName: 'PDR Control',
-    displaySubtitle: 'Intelligent Paintless Dent Repair',
-    label: 'Technician-guided dent repair prototype',
-    summary: 'An interactive prototype of a technician-guided repair system for paintless dent repair, using synthetic scan data, simulated hardware and rule-based decisions.',
+    name: 'Rivian Applied Intelligence Case',
+    displayName: 'Rivian Applied Intelligence Case',
+    displaySubtitle: 'PDR Control: technician-guided paintless dent repair',
+    label: 'Applied AI case challenge',
+    category: 'Applied AI case challenge',
+    summary: 'A response to Rivian’s Applied Intelligence case challenge: PDR Control, an interactive prototype of a technician-guided repair system for paintless dent repair, using synthetic scan data, simulated hardware and rule-based decisions.',
     year: '2026',
-    dateRange: '2026',
-    role: 'Independent project',
-    org: 'Independent',
+    dateRange: 'Nov 2026',
+    role: 'Applied Intelligence case candidate',
+    org: 'Rivian Applied Intelligence case challenge',
     status: 'Interactive prototype',
     description: 'Surface measurement, repair rules and connected-tool guidance for paintless dent repair.',
-    meta: { company: 'Independent project', role: 'Concept, product strategy, interaction design and prototype development', dates: '2026', status: 'Interactive prototype with synthetic data and simulated hardware' },
+    meta: { company: 'Rivian Applied Intelligence (case challenge)', role: 'Concept, product strategy, interaction design and prototype development', dates: 'November 2026', status: 'Interactive prototype with synthetic data and simulated hardware' },
     cover: 'obj-pdr-control',
     // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
     hero: [],
     next: 'ixl-adaptive-learning',
     seo: {
-      title: 'PDR Control',
-      description: 'PDR Control: an interactive prototype of technician-guided paintless dent repair, with surface measurement, rule-based planning, a simulated connected instrument and verification by a second scan.',
+      title: 'Rivian Applied Intelligence Case',
+      description: 'A response to Rivian’s Applied Intelligence case challenge. PDR Control: an interactive prototype of technician-guided paintless dent repair, with surface measurement, rule-based planning, a simulated connected instrument and verification by a second scan.',
     },
   },
   {

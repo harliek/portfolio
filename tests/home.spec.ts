@@ -10,9 +10,9 @@ test('all eleven tiles have unique working destinations and captions',async({pag
 test('the grid: rows in order, centred, footage in view and posters under reduced motion',async({page,isMobile})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});await open(page,'/')
   const items=page.locator('.work-grid__item')
-  expect(await items.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.id))).toEqual(['creative','about','client-work','jumpstart-finance','cafepress-uk','ai-leasing-agent','extended-cognition','spreadsheet-agent','merchandising-platform','ixl-adaptive-learning','pdr-control'])
+  expect(await items.evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset.id))).toEqual(['creative','about','client-work','extended-cognition','pdr-control','ai-leasing-agent','spreadsheet-agent','merchandising-platform','ixl-adaptive-learning','jumpstart-finance','cafepress-uk'])
   if(!isMobile){
-    // Three to a row, then Merchandising Platform and PDR Control as a centred pair, each row centred.
+    // Three to a row, then Jumpstart Finance and CafePress UK Market Strategy as a centred pair, each row centred.
     const rows=await items.evaluateAll(es=>{
       const by=new Map<number,DOMRect[]>()
       for(const e of es){const r=e.getBoundingClientRect();const k=Math.round(r.top);by.set(k,[...(by.get(k)??[]),r])}

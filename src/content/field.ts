@@ -4,9 +4,10 @@ import { projectById, projectPath, type ProjectId } from './projects'
 /**
  * The homepage's projects, in Harlie's order of 2026-12-03 and 2026-12-04, which is the grid's rows (ProjectGrid): Creative
  * Portfolio (opens /creative/, marked as a link to another site), About me (opens the About page), Creative
- * Production; Jumpstart Finance, CafePress UK Market Strategy, AI Leasing Agent; Extended Cognition, AI Spreadsheet
- * Agent, Merchandising Platform; and IXL Design Challenge and PDR Control, centred under them (IXL and Merchandising
- * swapped, Harlie, 2026-12-04). The films sit in the rounded
+ * Production; Extended Cognition, Rivian Applied Intelligence Case (PDR Control), AI Leasing Agent; AI Spreadsheet
+ * Agent, Merchandising Platform, IXL Design Challenge; and Jumpstart Finance and CafePress UK Market Strategy, centred
+ * under them. Rows 2 to 4 are grouped by colour (Harlie, 2026-12-04): the dark tiles (navy brain, charcoal car, chat
+ * on black), then the white screens with green accents, then the green-and-white pair. The films sit in the rounded
  * frame and play muted; the Jumpstart phones grow and shrink a little in turn, and the leasing conversation arrives
  * message by message. The field is one flat strip that loops endlessly and turns by itself. The phone menu lists the
  * case studies in the same order (projects.ts); Previous and Next keep their own loop.
@@ -84,27 +85,24 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'The Nickleby Capital interview film',
   },
   {
-    id: 'jumpstart-finance',
-    title: 'Jumpstart Finance',
-    line: 'Financial education for students through interactive learning',
-    media: {
-      kind: 'screens',
-      // Harlie's three phones (PNG Tiles/jumpstart tile 1 to 3), made free-standing.
-      screens: ['jf-tile-profile', 'jf-tile-home', 'jf-tile-third'],
-    },
-    alt: 'Three Jumpstart Finance phone screens, redrawn in 2026 from the 2024 prototype: the learning journey, the home screen, and the community forum',
+    // Added 2026-12-02; after AI Leasing Agent, opening the third row (Harlie, 2026-12-04: "End of row 2"). The
+    // recording's opening (0 to 7.5s): the prototype's brain with synthetic data and one thread drawn through it, its
+    // steps lighting in turn, with the caption saying the person is fictional and the data synthetic. New filename
+    // (2026-12-04) so browsers fetch the new cut.
+    id: 'extended-cognition',
+    title: 'Extended Cognition',
+    line: 'A brain-inspired AI architecture for extending human cognition',
+    media: { kind: 'video', src: '/media/video/ec-tile-thread-960.mp4', poster: '/media/img/ec-tile-thread-poster-960.webp', position: '50% 50%' },
+    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with its regions labelled and one thread drawn through it',
   },
   {
-    id: 'cafepress-uk',
-    title: 'CafePress UK Market Strategy',
-    line: 'UK market strategy and localized storefront concepts',
-    // Harlie's video for the tile (cafepress uk tile.mov, 2330x1234, 10.3s): 1.0 to 5.3s at its own speed, then the
-    // same in reverse, so the page scrolls down and back up in one seamless loop (8.5s; Harlie's requests). In the
-    // rounded frame like Creative Production, muted. Kept to the left so the CafePress logo stays in the frame.
-    media: { kind: 'video', src: '/media/video/cafepress-tile-960.mp4', poster: '/media/img/cafepress-tile-poster-960.webp', position: '25% 0%' },
-    // The recording shows the live US site, the model the UK research assessed (the case study's opening); it was
-    // described as if it were Harlie's UK prototype (Harlie's brief, 2026-09-28).
-    alt: 'A recording scrolling through CafePress Business’s US storefront, the model the UK research started from: custom products, categories, featured brands and customer reviews',
+    // Added 2026-11-04. Since 2026-12-04 the Rivian Applied Intelligence case (Harlie's request), the product named in
+    // the line. The walkthrough's beginning on the car (the first 11s of Harlie's recording), muted, looping (Harlie's choice).
+    id: 'pdr-control',
+    title: 'Rivian Applied Intelligence Case',
+    line: 'PDR Control: measured, technician-guided paintless dent repair',
+    media: { kind: 'video', src: '/media/video/pdr-tile-car-960.mp4', poster: '/media/img/pdr-tile-car-poster-960.webp', position: '50% 50%' },
+    alt: 'The PDR Control prototype opening on a Rivian R1S, the vehicle turning before the damaged door is chosen',
   },
   {
     id: 'ai-leasing-agent',
@@ -124,17 +122,6 @@ export const FIELD: readonly FieldProject[] = [
       ],
     },
     alt: 'An illustrative leasing conversation: a renter asks about a two-bedroom, a fee waiver and a unit hold, and the assistant answers the general questions and passes the requests to the leasing staff',
-  },
-  {
-    // Added 2026-12-02; after AI Leasing Agent, opening the third row (Harlie, 2026-12-04: "End of row 2"). The
-    // recording's opening (0 to 7.5s): the prototype's brain with synthetic data and one thread drawn through it, its
-    // steps lighting in turn, with the caption saying the person is fictional and the data synthetic. New filename
-    // (2026-12-04) so browsers fetch the new cut.
-    id: 'extended-cognition',
-    title: 'Extended Cognition',
-    line: 'A brain-inspired AI architecture for extending human cognition',
-    media: { kind: 'video', src: '/media/video/ec-tile-thread-960.mp4', poster: '/media/img/ec-tile-thread-poster-960.webp', position: '50% 50%' },
-    alt: 'The Extended Cognition prototype with synthetic data: a luminous point-cloud brain with its regions labelled and one thread drawn through it',
   },
   {
     id: 'spreadsheet-agent',
@@ -164,13 +151,27 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'A scroll through the IXL design challenge presentation: the cover, a teacher’s class overview, the three users, and mockups of the four feature ideas',
   },
   {
-    // Added 2026-11-04; last, beside IXL Design Challenge on the last row (Harlie, 2026-12-03 and 2026-12-04). The walkthrough's
-    // beginning on the car (the first 11s of Harlie's recording), muted, looping (Harlie's choice).
-    id: 'pdr-control',
-    title: 'PDR Control',
-    line: 'Measured, technician-guided paintless dent repair',
-    media: { kind: 'video', src: '/media/video/pdr-tile-car-960.mp4', poster: '/media/img/pdr-tile-car-poster-960.webp', position: '50% 50%' },
-    alt: 'The PDR Control prototype opening on a Rivian R1S, the vehicle turning before the damaged door is chosen',
+    id: 'jumpstart-finance',
+    title: 'Jumpstart Finance',
+    line: 'Financial education for students through interactive learning',
+    media: {
+      kind: 'screens',
+      // Harlie's three phones (PNG Tiles/jumpstart tile 1 to 3), made free-standing.
+      screens: ['jf-tile-profile', 'jf-tile-home', 'jf-tile-third'],
+    },
+    alt: 'Three Jumpstart Finance phone screens, redrawn in 2026 from the 2024 prototype: the learning journey, the home screen, and the community forum',
+  },
+  {
+    id: 'cafepress-uk',
+    title: 'CafePress UK Market Strategy',
+    line: 'UK market strategy and localized storefront concepts',
+    // Harlie's video for the tile (cafepress uk tile.mov, 2330x1234, 10.3s): 1.0 to 5.3s at its own speed, then the
+    // same in reverse, so the page scrolls down and back up in one seamless loop (8.5s; Harlie's requests). In the
+    // rounded frame like Creative Production, muted. Kept to the left so the CafePress logo stays in the frame.
+    media: { kind: 'video', src: '/media/video/cafepress-tile-960.mp4', poster: '/media/img/cafepress-tile-poster-960.webp', position: '25% 0%' },
+    // The recording shows the live US site, the model the UK research assessed (the case study's opening); it was
+    // described as if it were Harlie's UK prototype (Harlie's brief, 2026-09-28).
+    alt: 'A recording scrolling through CafePress Business’s US storefront, the model the UK research started from: custom products, categories, featured brands and customer reviews',
   },
 ]
 

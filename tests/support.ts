@@ -6,7 +6,7 @@ export const ROUTES = [
   ['/work/cafepress-uk', 'CafePress UK Market Strategy'],
   ['/work/merchandising-platform', 'Merchandising Platform'],
   ['/work/jumpstart', 'Jumpstart Finance'], ['/work/valiance', 'AI Leasing Agent'],
-  ['/work/pdr-control', 'PDR Control'],
+  ['/work/pdr-control', 'Rivian Applied Intelligence Case'],
   ['/work/ixl', 'IXL Design Challenge'],
   ['/work/extended-cognition', 'Extended Cognition'],
   ['/missing-page', 'Page not found'],

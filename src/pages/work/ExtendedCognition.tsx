@@ -88,7 +88,6 @@ export default function ExtendedCognition() {
           segments: C.segments,
           stills: C.stills,
           figures: [null, <Architecture key="a" />, null, null],
-          note: C.note,
           label: 'A walkthrough of the Extended Cognition prototype with a fictional researcher\'s synthetic records: a thread on whether AI help builds understanding, traced across regions with her own words, a question asked of the guide, her beliefs over time, and the concepts with the kind of relationship that joins them',
           play: true,
           action: 'Play Extended Cognition walkthrough',

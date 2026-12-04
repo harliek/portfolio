@@ -5,7 +5,8 @@ import { projectById, projectPath, type ProjectId } from './projects'
  * The homepage's projects, in Harlie's order of 2026-12-03 and 2026-12-04, which is the grid's rows (ProjectGrid): Creative
  * Portfolio (opens /creative/, marked as a link to another site), About me (opens the About page), Creative
  * Production; Jumpstart Finance, CafePress UK Market Strategy, AI Leasing Agent; Extended Cognition, AI Spreadsheet
- * Agent, IXL Design Challenge; and Merchandising Platform and PDR Control, centred under them. The films sit in the rounded
+ * Agent, Merchandising Platform; and IXL Design Challenge and PDR Control, centred under them (IXL and Merchandising
+ * swapped, Harlie, 2026-12-04). The films sit in the rounded
  * frame and play muted; the Jumpstart phones grow and shrink a little in turn, and the leasing conversation arrives
  * message by message. The field is one flat strip that loops endlessly and turns by itself. The phone menu lists the
  * case studies in the same order (projects.ts); Previous and Next keep their own loop.
@@ -145,14 +146,6 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'A recording of the AI Spreadsheet Agent: a finished sheet of B2B products with vendor, cost, retail price and margin, then the list of saved sheets',
   },
   {
-    // Added 2026-12-02. A continuous scroll from the cover through the four ideas (2026-12-03).
-    id: 'ixl-adaptive-learning',
-    title: 'IXL Design Challenge',
-    line: 'Feature ideas and homework assignments for IXL',
-    media: { kind: 'video', src: '/media/video/ixl-tile-960.mp4', poster: '/media/img/ixl-tile-poster-960.webp', position: '50% 50%' },
-    alt: 'A scroll through the IXL design challenge presentation: the cover, a teacher’s class overview, the three users, and mockups of the four feature ideas',
-  },
-  {
     id: 'merchandising-platform',
     title: 'Merchandising Platform',
     line: 'Connecting product, supplier, sales, and promotion data',
@@ -162,7 +155,16 @@ export const FIELD: readonly FieldProject[] = [
     alt: 'A recording of the Merchandising Platform prototype: the overview, the product catalog, a product’s reorder calculation, the inventory and the vendors',
   },
   {
-    // Added 2026-11-04; last, beside Merchandising Platform on the last row (Harlie, 2026-12-03 and 2026-12-04). The walkthrough's
+    // Added 2026-12-02. A continuous scroll from the cover through the four ideas (2026-12-03). On the last row, beside
+    // PDR Control, in Merchandising Platform's former place (Harlie, 2026-12-04).
+    id: 'ixl-adaptive-learning',
+    title: 'IXL Design Challenge',
+    line: 'Feature ideas and homework assignments for IXL',
+    media: { kind: 'video', src: '/media/video/ixl-tile-960.mp4', poster: '/media/img/ixl-tile-poster-960.webp', position: '50% 50%' },
+    alt: 'A scroll through the IXL design challenge presentation: the cover, a teacher’s class overview, the three users, and mockups of the four feature ideas',
+  },
+  {
+    // Added 2026-11-04; last, beside IXL Design Challenge on the last row (Harlie, 2026-12-03 and 2026-12-04). The walkthrough's
     // beginning on the car (the first 11s of Harlie's recording), muted, looping (Harlie's choice).
     id: 'pdr-control',
     title: 'PDR Control',

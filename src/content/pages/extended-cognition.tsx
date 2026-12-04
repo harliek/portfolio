@@ -27,7 +27,6 @@ export const EC = {
     [34.8, 62.2, 'hold'],
   ] as const,
   stills: [4, 4, 26, 47],
-  note: 'Brain-inspired prototype, not a validated model · Fictional person, synthetic data · Guide wait shortened',
   steps: [
     {
       title: 'Concept',

@@ -56,6 +56,8 @@ export interface FieldProject {
    */
   context?: string
   outcome?: string
+  /** Featured only: the capabilities this case is chosen to show (Harlie's brief of 2026-12-09). */
+  shows?: readonly string[]
   media: PlaneMedia
   /** Accessible description of the plane's picture (for the link's name). */
   alt: string
@@ -199,7 +201,7 @@ const ACTION: Partial<Record<FieldProject['id'], string>> = {
 
 /** A tile link's accessible name: its title, its picture's description and what it opens. */
 export const tileLabel = (item: FieldProject) =>
-  [item.context, item.title, item.line, item.outcome, item.alt].filter(Boolean).join('. ') + `. ${ACTION[item.id] ?? 'View case study'}`
+  [item.context, item.title, item.line, item.outcome, item.shows?.join(', '), item.alt].filter(Boolean).join('. ') + `. ${ACTION[item.id] ?? 'View case study'}`
 
 /**
  * The restructure of 2026-12-08 (feedback from a product leader: too much competing for attention). The homepage shows
@@ -208,25 +210,29 @@ export const tileLabel = (item: FieldProject) =>
  *
  * Order: the deployed result first (Valiance), then the PlanetArt platform, then the two built systems.
  */
-const FEATURED_DETAILS: Partial<Record<FieldProject['id'], Pick<FieldProject, 'context' | 'outcome' | 'line'>>> = {
+const FEATURED_DETAILS: Partial<Record<FieldProject['id'], Pick<FieldProject, 'context' | 'outcome' | 'line' | 'shows'>>> = {
   'ai-leasing-agent': {
     context: 'Valiance Capital · 2024–2025',
-    line: 'Defined what an AI leasing assistant should answer, where staff take over, and tested it against leasing scenarios',
+    line: 'I defined what an AI leasing assistant could answer and where staff take over, then tested it and documented its failure cases',
+    shows: ['AI implementation', 'Requirements and evaluation', 'Adoption'],
     outcome: 'Adopted across 18 properties, with response times reduced by 95%',
   },
   'merchandising-platform': {
     context: 'PlanetArt · 2026',
-    line: 'Designed and built a platform joining catalog, supplier, inventory and sales data, with reorders ranked by margin at risk',
+    line: 'I saw merchandising data scattered across systems during my internship, then designed and built one platform that ranks reorders by margin at risk',
+    shows: ['Product development', 'Commercial reasoning', 'Initiative'],
     outcome: 'Working prototype presented to PlanetArt’s product and engineering teams',
   },
   'extended-cognition': {
     context: 'Independent · 2026–present',
-    line: 'A brain-inspired AI system that organises a person’s experiences, beliefs and learning, with every interpretation linked to its evidence',
+    line: 'I designed and built an AI system that keeps what a person reported, what they believe and what the AI infers apart, with every inference tied to its evidence',
+    shows: ['Original product', 'AI architecture', 'Evidence-based reasoning'],
     outcome: 'Functional research prototype, shown with synthetic data',
   },
   'pdr-control': {
-    context: 'Rivian Applied Intelligence case · 2026',
-    line: 'PDR Control: a dent scan, coded eligibility rules and live guidance for a less experienced technician',
+    context: 'Case challenge response · 2026',
+    line: 'I turned dent-repair expertise into a scan, coded eligibility rules and step-by-step guidance a less experienced technician can follow',
+    shows: ['Technical problem solving', 'Interaction design', 'Domain translation'],
     outcome: 'Interactive prototype with synthetic scans and simulated hardware',
   },
 }

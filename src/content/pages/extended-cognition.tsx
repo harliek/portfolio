@@ -29,8 +29,8 @@ export const EC = {
   stills: [4, 4, 26, 47],
   steps: [
     {
-      title: 'Concept',
-      text: 'My fascination with intelligence led me to study Cognitive Science and Data Science. I wanted to explore how artificial intelligence could strengthen human cognition while preserving intellectual autonomy.',
+      title: 'Problem',
+      text: 'AI assistants blend what a person said with what the model infers about them. I wanted a system that helps people reason about their own experience, keeps those apart, and leaves the conclusions to them.',
     },
     {
       title: 'Cognitive architecture',
@@ -42,7 +42,7 @@ export const EC = {
     },
     {
       title: 'Development',
-      text: 'I independently conceptualized and designed the architecture, knowledge representation, and interaction experience, developing a functional prototype through AI-assisted software development.',
+      text: 'I designed the architecture, knowledge representation, and interface, and built the prototype with AI coding tools. The system discards its own pattern claims unless entries from at least two different days support them and an alternative reading is given; 377 automated tests check rules like this one.',
     },
   ],
 }

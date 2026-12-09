@@ -754,6 +754,24 @@
   box-shadow: var(--statement-line-glow);
 }
 
+/* What the case shows: three small outlined labels under the result. */
+.plane__shows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.plane__shows > span {
+  padding: 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--color-text) 70%, var(--color-muted));
+}
+
 /* The link to the Playground, after the featured work: one line of the hero's serif and one sentence. */
 .playground-band {
   position: relative;

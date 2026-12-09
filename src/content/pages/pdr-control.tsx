@@ -40,11 +40,11 @@ export const PDR = {
     },
     {
       title: 'Diagnosis and rules',
-      text: 'I designed a surface scan that measures the dent, with coded rules that check eligibility before suggesting a repair method.',
+      text: 'I turned repair criteria into a surface scan that measures the dent and coded rules that check eligibility before any repair method is suggested.',
     },
     {
       title: 'Guided repair',
-      text: 'The system teaches tool setup on the panel, then reads force and travel while the technician controls the pull.',
+      text: 'I designed the guidance so tool setup is taught on the panel itself, and force and travel are shown live while the technician stays in control of the pull.',
     },
     {
       title: 'Measured outcomes',

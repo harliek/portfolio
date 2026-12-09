@@ -118,6 +118,13 @@ export function ProjectGrid({
                 </span>
                 <span className="plane__line">{item.line}</span>
                 {item.outcome && <span className="plane__outcome">{item.outcome}</span>}
+                {item.shows && (
+                  <span className="plane__shows">
+                    {item.shows.map((s) => (
+                      <span key={s}>{s}</span>
+                    ))}
+                  </span>
+                )}
               </span>
             </>
           )

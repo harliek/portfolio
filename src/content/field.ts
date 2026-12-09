@@ -50,6 +50,12 @@ export interface FieldProject {
   id: ProjectId | 'about' | 'creative'
   title: string
   line: string
+  /**
+   * Featured tiles only (restructure of 2026-12-08): the organisation and year in small capitals above the title, and
+   * one plain result or status line under the caption. Facts from the case pages and the résumé only.
+   */
+  context?: string
+  outcome?: string
   media: PlaneMedia
   /** Accessible description of the plane's picture (for the link's name). */
   alt: string
@@ -188,8 +194,62 @@ export const isExternalTile = (item: FieldProject) => item.id === 'creative'
  */
 const ACTION: Partial<Record<FieldProject['id'], string>> = {
   about: 'Open the About page',
-  creative: 'Open creative portfolio (a separate site)',
+  creative: 'Open films and drawings (a separate site)',
 }
 
 /** A tile link's accessible name: its title, its picture's description and what it opens. */
-export const tileLabel = (item: FieldProject) => `${item.title}. ${item.alt}. ${ACTION[item.id] ?? 'View case study'}`
+export const tileLabel = (item: FieldProject) =>
+  [item.context, item.title, item.line, item.outcome, item.alt].filter(Boolean).join('. ') + `. ${ACTION[item.id] ?? 'View case study'}`
+
+/**
+ * The restructure of 2026-12-08 (feedback from a product leader: too much competing for attention). The homepage shows
+ * four case studies, with their organisation, what Harlie did and the result; everything else lives in the Playground
+ * (/playground), which also opens the original creative site. About is in the header, not a tile.
+ *
+ * Order: the deployed result first (Valiance), then the PlanetArt platform, then the two built systems.
+ */
+const FEATURED_DETAILS: Partial<Record<FieldProject['id'], Pick<FieldProject, 'context' | 'outcome' | 'line'>>> = {
+  'ai-leasing-agent': {
+    context: 'Valiance Capital · 2024–2025',
+    line: 'Defined what an AI leasing assistant should answer, where staff take over, and tested it against leasing scenarios',
+    outcome: 'Adopted across 18 properties, with response times reduced by 95%',
+  },
+  'merchandising-platform': {
+    context: 'PlanetArt · 2026',
+    line: 'Designed and built a platform joining catalog, supplier, inventory and sales data, with reorders ranked by margin at risk',
+    outcome: 'Working prototype presented to PlanetArt’s product and engineering teams',
+  },
+  'extended-cognition': {
+    context: 'Independent · 2026–present',
+    line: 'A brain-inspired AI system that organises a person’s experiences, beliefs and learning, with every interpretation linked to its evidence',
+    outcome: 'Functional research prototype, shown with synthetic data',
+  },
+  'pdr-control': {
+    context: 'Rivian Applied Intelligence case · 2026',
+    line: 'PDR Control: a dent scan, coded eligibility rules and live guidance for a less experienced technician',
+    outcome: 'Interactive prototype with synthetic scans and simulated hardware',
+  },
+}
+
+const FEATURED_ORDER = ['ai-leasing-agent', 'merchandising-platform', 'extended-cognition', 'pdr-control'] as const
+
+/** Everything that is not featured, in the order the Playground shows it. */
+const PLAYGROUND_ORDER = ['creative', 'spreadsheet-agent', 'client-work', 'ixl-adaptive-learning', 'jumpstart-finance', 'cafepress-uk'] as const
+
+const byId = (id: FieldProject['id']) => {
+  const item = FIELD.find((f) => f.id === id)
+  if (!item) throw new Error(`Unknown field item ${id}`)
+  return item
+}
+
+export const FEATURED: readonly FieldProject[] = FEATURED_ORDER.map((id) => ({ ...byId(id), ...FEATURED_DETAILS[id] }))
+
+/**
+ * The Playground's tiles. The original creative site keeps its own build; here its tile is named for what it holds
+ * (films and drawings), with the arrow that marks another site.
+ */
+export const PLAYGROUND: readonly FieldProject[] = PLAYGROUND_ORDER.map((id) =>
+  id === 'creative' ? { ...byId(id), title: 'Films and Drawings' } : byId(id),
+)
+
+export const FEATURED_IDS: readonly ProjectId[] = FEATURED_ORDER

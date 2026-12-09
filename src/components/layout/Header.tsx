@@ -5,10 +5,10 @@ import { projectForPath } from '../../content/projects'
 import { stageRouteFor } from '../../config/stage'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { PageLink } from '../transition/PageLink'
-import { changePage, leaveSite, type Direction } from '../transition/pageChange'
+import { changePage, type Direction } from '../transition/pageChange'
 import { isPlainClick } from '../transition/warm'
 import { pillWidth } from './pill'
-import { ExternalMark, MobileMenu } from './WorkShelf'
+import { MobileMenu } from './WorkShelf'
 
 /** Scroll (px) past which the bar gathers into the floating pill: early, so nothing passes under the transparent bar. */
 const FLOAT_AT = 12
@@ -18,11 +18,6 @@ const DESKTOP_QUERY = '(min-width: 900px)'
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 /** Everything on the page outside the header: out of reach while the small-screen menu covers it. */
 const BEHIND_MENU = '.skip-link, #main, .site-end'
-
-/** The restored original creative homepage: an isolated static build, opened with a full page load. */
-const CREATIVE_HREF = '/creative/'
-
-const modified = (e: MouseEvent) => e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
 
 /**
  * Header, styled after Harlie's original portfolio (brief v14): a transparent bar on every professional page, the
@@ -188,7 +183,8 @@ export function Header() {
   const active = projectForPath(pathname)
   const inWork = Boolean(active)
   const onAboutPage = pathname === '/about'
-  const canGoBack = inWork || onAboutPage
+  const onPlayground = pathname === '/playground'
+  const canGoBack = inWork || onAboutPage || onPlayground
 
   /**
    * The previous view in the site when there is one (react-router numbers its entries); otherwise the project
@@ -201,16 +197,11 @@ export function Header() {
     const started =
       idx > 0
         ? changePage({ to: -1, navigate, direction: 'back' })
-        : changePage({ to: '/', state: { toWork: true, from: active?.id }, navigate, direction: 'back' })
+        : active?.group === 'playground'
+          ? changePage({ to: '/playground', navigate, direction: 'back' })
+          : changePage({ to: '/', state: { toWork: true, from: active?.id }, navigate, direction: 'back' })
     // As for the pages above: an open menu leaves with the page, unless there is no change to carry it.
     if (started !== 'started') setOpen(false)
-  }
-
-  /** The creative portfolio is a separate site: its own full page load, after this page's outgoing half. */
-  const toCreative = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (modified(e)) return
-    e.preventDefault()
-    leaveSite(CREATIVE_HREF)
   }
 
   return (
@@ -250,10 +241,14 @@ export function Header() {
                 </PageLink>
               </li>
               <li>
-                <a href={CREATIVE_HREF} className="site-nav__item site-nav__item--alt" onClick={toCreative}>
-                  Creative Portfolio
-                  <ExternalMark />
-                </a>
+                <PageLink
+                  to="/playground"
+                  className="site-nav__item"
+                  data-active={onPlayground}
+                  aria-current={onPlayground ? 'page' : undefined}
+                >
+                  Playground
+                </PageLink>
               </li>
             </ul>
           </nav>
@@ -282,7 +277,7 @@ export function Header() {
           open={open}
           activeId={active?.id}
           aboutCurrent={onAboutPage}
-          creativeHref={CREATIVE_HREF}
+          playgroundCurrent={onPlayground}
           onNavigate={toPage}
         />
       )}

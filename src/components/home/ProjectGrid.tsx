@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { FIELD, fieldPath, isExternalTile, isFree, tileLabel } from '../../content/field'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { fieldPath, isExternalTile, isFree, tileLabel, type FieldProject } from '../../content/field'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ExternalMark } from '../layout/WorkShelf'
 import { PageLink } from '../transition/PageLink'
@@ -17,7 +17,22 @@ const NEAR = '200px 0px'
  * posters instead of footage. A tile opens its page with the site's page change; the Creative Portfolio tile leaves
  * for the separate creative site.
  */
-export function ProjectGrid() {
+export function ProjectGrid({
+  items,
+  id,
+  heading,
+  variant = 'playground',
+  children,
+}: {
+  items: readonly FieldProject[]
+  /** The section's id (the homepage's #selected-work is a landing target for Back). */
+  id: string
+  heading: string
+  /** Featured: two larger tiles to a row with context and result lines; Playground: rows of three. */
+  variant?: 'featured' | 'playground'
+  /** Shown under the heading (the featured section's visible label and lead-in). */
+  children?: ReactNode
+}) {
   const reduced = useReducedMotion()
   const videos = useRef<(HTMLVideoElement | null)[]>([])
 
@@ -59,13 +74,21 @@ export function ProjectGrid() {
   }, [reduced])
 
   return (
-    <section id="selected-work" className="work-grid" aria-labelledby="work-grid-label">
-      {/* The section's name for screen readers; nothing shows over the tiles (Harlie's request). */}
-      <h2 className="visually-hidden" id="work-grid-label">
-        Selected work
-      </h2>
+    <section id={id} className="work-grid" data-variant={variant} aria-labelledby={`${id}-label`}>
+      {variant === 'featured' || children ? (
+        <div className="work-section__head">
+          <h2 className="work-section__label" id={`${id}-label`}>
+            {heading}
+          </h2>
+          {children}
+        </div>
+      ) : (
+        <h2 className="visually-hidden" id={`${id}-label`}>
+          {heading}
+        </h2>
+      )}
       <ul className="work-grid__list" role="list">
-        {FIELD.map((item, i) => {
+        {items.map((item, i) => {
           const path = fieldPath(item)
           const tile = {
             className: 'plane',
@@ -87,12 +110,14 @@ export function ProjectGrid() {
                 </span>
               </span>
               <span className="plane__caption" aria-hidden="true">
+                {item.context && <span className="plane__context">{item.context}</span>}
                 <span className="plane__title">
                   {item.title}
                   {/* The creative portfolio is another site: its title ends with the link arrow the header's has. */}
                   {isExternalTile(item) && <ExternalMark />}
                 </span>
                 <span className="plane__line">{item.line}</span>
+                {item.outcome && <span className="plane__outcome">{item.outcome}</span>}
               </span>
             </>
           )

@@ -221,10 +221,10 @@ const FEATURED_DETAILS: Partial<Record<FieldProject['id'], Pick<FieldProject, 'c
     context: 'PlanetArt · 2026',
     line: 'I saw merchandising data scattered across systems during my internship, then designed and built one platform that ranks reorders by margin at risk',
     shows: ['Product development', 'Commercial reasoning', 'Initiative'],
-    outcome: 'Working prototype presented to PlanetArt’s product and engineering teams',
+    outcome: 'Led to a company-wide decision to automate and centralize workflows',
   },
   'extended-cognition': {
-    context: 'Independent · 2026–present',
+    context: 'Independent · November 2026',
     line: 'I designed and built an AI system that keeps what a person reported, what they believe and what the AI infers apart, with every inference tied to its evidence',
     shows: ['Original product', 'AI architecture', 'Evidence-based reasoning'],
     outcome: 'Functional research prototype, shown with synthetic data',

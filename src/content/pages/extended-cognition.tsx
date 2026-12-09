@@ -13,7 +13,7 @@
  */
 export const EC = {
   title: 'Extended Cognition',
-  meta: ['Independent Research and Development · 2026'],
+  meta: ['Independent Research and Development · November 2026'],
   lede: (
     <p>
       An interactive AI architecture inspired by the functional organization of the human brain, designed to augment human memory, reasoning, and learning.
@@ -42,7 +42,7 @@ export const EC = {
     },
     {
       title: 'Development',
-      text: 'I designed the architecture, knowledge representation, and interface, and built the prototype with AI coding tools. The system discards its own pattern claims unless entries from at least two different days support them and an alternative reading is given; 377 automated tests check rules like this one.',
+      text: 'I designed the architecture, knowledge representation, and interface, and built the prototype with AI coding tools. The system discards its own pattern claims unless entries from at least two different days support them and an alternative reading is given.',
     },
   ],
 }

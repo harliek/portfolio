@@ -178,7 +178,7 @@ export const PROJECTS: Project[] = [
     org: 'Independent',
     status: 'Research prototype',
     description: 'A brain-inspired AI architecture for extending human cognition.',
-    meta: { company: 'Independent research', role: 'Concept, research, interaction design and prototype development', dates: '2026, ongoing', status: 'Evolving prototype using synthetic data' },
+    meta: { company: 'Independent research', role: 'Concept, research, interaction design and prototype development', dates: 'November 2026, ongoing', status: 'Evolving prototype using synthetic data' },
     cover: 'obj-extended-cognition',
     // The opening is the walkthrough's poster (a plain URL, not a registered image): nothing to warm.
     hero: [],

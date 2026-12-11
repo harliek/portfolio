@@ -13,7 +13,7 @@
  */
 export const EC = {
   title: 'Extended Cognition',
-  meta: ['Independent Research and Development · 2026'],
+  meta: ['Independent Research and Development · November 2026'],
   lede: (
     <p>
       An interactive AI architecture inspired by the functional organization of the human brain, designed to augment human memory, reasoning, and learning.

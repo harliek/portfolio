@@ -76,7 +76,7 @@ export const MERCH = {
     },
     {
       title: 'Prioritization',
-      text: 'I designed a ranking system based on estimated contribution margin at risk, identifying products with the greatest potential financial impact from inventory shortages. I presented the prototype to PlanetArt’s product and engineering teams, and it led to a company-wide decision to automate and centralize workflows.',
+      text: 'I designed a ranking system based on estimated contribution margin at risk, identifying products with the greatest potential financial impact from inventory shortages. I presented the prototype to PlanetArt’s product and engineering teams.',
     },
   ],
 }

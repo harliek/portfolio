@@ -17,7 +17,6 @@ import { RouteError } from './pages/RouteError'
  */
 export const routeChunks = {
   '/about': () => import('./pages/About'),
-  '/playground': () => import('./pages/Playground'),
   '/work/cafepress-uk': () => import('./pages/work/CafePressUK'),
   '/work/merchandising-platform': () => import('./pages/work/MerchandisingPlatform'),
   '/work/spreadsheet-agent': () => import('./pages/work/SpreadsheetAgent'),
@@ -96,7 +95,6 @@ export const router = createBrowserRouter([
         children: [
           { index: true, Component: Home },
           { path: 'about', lazy: lazyPage('/about') },
-          { path: 'playground', lazy: lazyPage('/playground') },
           { path: 'work/cafepress-uk', lazy: lazyPage('/work/cafepress-uk') },
           { path: 'work/merchandising-platform', lazy: lazyPage('/work/merchandising-platform') },
           { path: 'work/spreadsheet-agent', lazy: lazyPage('/work/spreadsheet-agent') },

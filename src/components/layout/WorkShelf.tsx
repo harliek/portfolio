@@ -2,6 +2,8 @@ import { useState, type MouseEvent } from 'react'
 import { PROJECTS, projectPath, type Project, type ProjectId } from '../../content/projects'
 import { ResponsiveImage } from '../media/ResponsiveImage'
 import { PageLink } from '../transition/PageLink'
+import { leaveSite } from '../transition/pageChange'
+import { isPlainClick } from '../transition/warm'
 
 /** Rendered size of a shelf thumbnail (CSS px): the project's PNG object, contained in a 48px square. */
 const THUMB_SIZES = '48px'
@@ -66,7 +68,8 @@ interface MobileMenuProps {
   open: boolean
   activeId?: ProjectId
   aboutCurrent: boolean
-  playgroundCurrent: boolean
+  /** The restored creative homepage (a plain link, full page load). */
+  creativeHref: string
   onNavigate: OnNavigate
 }
 
@@ -79,7 +82,7 @@ interface MobileMenuProps {
  * went blank for a frame as a page chosen from the menu was pictured, and decoded again on every opening. Leaving for
  * the creative portfolio keeps the menu open: the whole page, menu and all, fades out as it goes (leaveSite).
  */
-export function MobileMenu({ id, open, activeId, aboutCurrent, playgroundCurrent, onNavigate }: MobileMenuProps) {
+export function MobileMenu({ id, open, activeId, aboutCurrent, creativeHref, onNavigate }: MobileMenuProps) {
   const [opened, setOpened] = useState(open)
   // The first opening mounts the thumbnails (adjusting state while rendering, not in an effect).
   if (open && !opened) setOpened(true)
@@ -87,10 +90,10 @@ export function MobileMenu({ id, open, activeId, aboutCurrent, playgroundCurrent
     <div id={id} className="site-menu" data-open={open || undefined} inert={!open}>
       <nav className="shell site-menu__inner" aria-label="Primary">
         <h2 className="site-menu__label" id={`${id}-work`}>
-          Selected work
+          Projects
         </h2>
         <ul className="site-menu__work" role="list" aria-labelledby={`${id}-work`}>
-          {PROJECTS.filter((p) => p.group === 'featured').map((p) => (
+          {PROJECTS.map((p) => (
             <li key={p.id}>
               <ProjectLink project={p} current={p.id === activeId} thumbs={opened} className="shelf-item shelf-item--menu" onNavigate={onNavigate} />
             </li>
@@ -103,9 +106,18 @@ export function MobileMenu({ id, open, activeId, aboutCurrent, playgroundCurrent
             </PageLink>
           </li>
           <li>
-            <PageLink to="/playground" className="site-menu__link" aria-current={playgroundCurrent ? 'page' : undefined} onClick={onNavigate('/playground')}>
-              Playground
-            </PageLink>
+            <a
+              href={creativeHref}
+              className="site-menu__link"
+              onClick={(e) => {
+                if (!isPlainClick(e)) return
+                e.preventDefault()
+                leaveSite(creativeHref)
+              }}
+            >
+              Creative Portfolio
+              <ExternalMark />
+            </a>
           </li>
         </ul>
       </nav>

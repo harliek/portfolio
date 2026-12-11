@@ -7,9 +7,6 @@ import { HomeFilm } from '../components/home/HomeFilm'
 import { TypeLine } from '../components/ui/TypeLine'
 import { useFilmSlot } from '../components/layout/filmSlot'
 import { ProjectGrid } from '../components/home/ProjectGrid'
-import { PageLink } from '../components/transition/PageLink'
-import { FEATURED } from '../content/field'
-import { HOME } from '../content/pages/home'
 import { SITE } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { ScrollProgress } from '../lib/scrollProgress'
@@ -127,24 +124,7 @@ export function Home() {
           </div>
         </div>
       </section>
-      {/* Who Harlie is, what they build and the work they want, read before the work (restructure of 2026-12-08). */}
-      <section className="home-intro" aria-label="Introduction">
-        {HOME.intro.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </section>
-      <ProjectGrid items={FEATURED} id="selected-work" heading="Selected work" variant="featured" />
-      <section className="playground-band" aria-labelledby="playground-band-title">
-        <h2 className="playground-band__title" id="playground-band-title">
-          <PageLink to="/playground" className="playground-band__link">
-            Playground
-            <span className="playground-band__arrow" aria-hidden="true">
-              →
-            </span>
-          </PageLink>
-        </h2>
-        <p className="playground-band__line">{HOME.playground}</p>
-      </section>
+      <ProjectGrid />
     </div>
   )
 }

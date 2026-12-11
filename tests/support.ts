@@ -1,6 +1,6 @@
 import { test as base, expect, type Page } from '@playwright/test'
 export const ROUTES = [
-  ['/', 'Portfolio'], ['/about', 'Harlie Katz'], ['/playground', 'Playground'],
+  ['/', 'Portfolio'], ['/about', 'Harlie Katz'],
   ['/work/spreadsheet-agent', 'AI Spreadsheet Agent'],
   ['/work/creative-production', 'Creative Production'],
   ['/work/cafepress-uk', 'CafePress UK Market Strategy'],

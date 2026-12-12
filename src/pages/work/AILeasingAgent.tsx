@@ -27,13 +27,13 @@ export default function AILeasingAgent() {
           // Harlie's order: the listing first (current property information: its assistant quoting live availability and
           // price), then the inbox (scope and escalation: conversations needing a person), then the dashboard (testing
           // and rollout across 18 properties). The sections follow the same order, so the larger view's Previous and
-          // Next follow them too. No caption (Harlie's request).
-          layers: [{ image: 'valiance-listing' }, { image: 'valiance-inbox' }, { image: 'valiance-dashboard' }],
+          // Next follow them too. No caption beside the listing or inbox (Harlie's request).
+          layers: [{ image: 'valiance-listing' }, { image: 'valiance-inbox' }, { image: 'valiance-dashboard', label: 'Illustrative dashboard with sample figures' }],
           // Four sections (2026-09-30): the listing, the inbox for the automation boundary and the assistant's design, the
           // dashboard for the testing and adoption.
           show: [0, 1, 1, 2],
-          // The imagery is synthetic (invented figures); no label beside the pictures or in the meta line says so
-          // (Harlie's requests, 2026-09-28 and 2026-09-29).
+          // The imagery is synthetic. Only the dashboard says so, under it, because its invented figures could be read as
+          // results (Harlie's approval, 2026-12-12; it supersedes "no labels" of 2026-09-28/29 for that picture).
         }}
       />
     </CasePage>
